@@ -1,7 +1,6 @@
 ---
 description: Revisa los cambios en busca de errores y malas prácticas
 mode: subagent
-model: google/gemini-4-carbon#medium
 permissions:
   - action: edit
     resource: "*"

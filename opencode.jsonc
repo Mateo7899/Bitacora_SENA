@@ -1,4 +1,12 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "default_agent": "orquestador"
+  "default_agent": "orquestador",
+  "mcp": {
+    "servers": {
+      "figma": {
+        "type": "remote",
+        "url": "https://mcp.figma.com/mcp"
+      }
+    }
+  }
 }

@@ -1,7 +1,6 @@
 ---
 description: Implementa funcionalidades y corrige errores en la app Android
 mode: subagent
-model: google/gemini-4-hydrogen#high
 permissions:
   - action: shell
     resource: "*"
