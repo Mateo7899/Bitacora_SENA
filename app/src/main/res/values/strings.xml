@@ -1,4 +1,4 @@
-<resources>
+﻿<resources>
     <string name="app_name">Bitácora SENA</string>
 
     <!-- Navegación inferior -->
@@ -32,4 +32,29 @@
 
     <!-- Mensajes -->
     <string name="mensaje_datos_validos">Datos válidos (aún no se guardan): ficha %1$s, tema %2$s, fecha %3$s</string>
+
+    <!-- Pantallas vacías / navegación -->
+    <string name="proximamente">Próximamente</string>
+    <string name="boton_nueva_clase">Nueva clase</string>
+
+    <!-- Inicio -->
+    <string name="subtitulo_inicio">Resumen de tu día</string>
+    <string name="vacio_inicio">Aquí verás tus clases recientes y tus observaciones pendientes.</string>
+
+    <!-- Clases -->
+    <string name="subtitulo_clases">Tus clases registradas</string>
+    <string name="vacio_clases">Aún no hay clases</string>
+    <string name="clases_vacio_ayuda">Cuando registres una clase aparecerá en esta lista.</string>
+
+    <!-- Seguimientos -->
+    <string name="subtitulo_seguimientos">Seguimientos de tus fichas</string>
+    <string name="vacio_seguimientos">Aquí verás los seguimientos que registres.</string>
+
+    <!-- Observaciones -->
+    <string name="subtitulo_observaciones">Lo que no se cumplió o falló</string>
+    <string name="vacio_observaciones">Aquí verás las observaciones que registres.</string>
+
+    <!-- Perfil -->
+    <string name="subtitulo_perfil">Tu información</string>
+    <string name="vacio_perfil">Aquí verás la información de tu perfil.</string>
 </resources>
