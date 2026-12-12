@@ -1,0 +1,18 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Tema de la aplicación para API 27+ (iconos oscuros en la barra de navegación). -->
+    <style name="Theme.BitácoraSENA" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">@color/sena_verde</item>
+        <item name="colorPrimaryVariant">@color/sena_verde_oscuro</item>
+        <item name="colorOnPrimary">@color/blanco</item>
+        <item name="colorSecondary">@color/sena_verde_oscuro</item>
+        <item name="colorOnSecondary">@color/blanco</item>
+        <item name="colorSurface">@color/sena_superficie</item>
+        <item name="colorOnSurface">@color/sena_texto</item>
+        <item name="colorControlHighlight">@color/sena_verde_suave</item>
+        <item name="android:windowBackground">@color/sena_fondo</item>
+        <item name="android:statusBarColor">@color/sena_superficie</item>
+        <item name="android:navigationBarColor">@color/sena_superficie</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="m">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>

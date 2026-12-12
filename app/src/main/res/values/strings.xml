@@ -1,3 +1,35 @@
 <resources>
     <string name="app_name">Bitácora SENA</string>
+
+    <!-- Navegación inferior -->
+    <string name="tab_inicio">Inicio</string>
+    <string name="tab_clases">Clases</string>
+    <string name="tab_seguimientos">Seguimientos</string>
+    <string name="tab_observaciones">Observaciones</string>
+    <string name="tab_perfil">Perfil</string>
+
+    <!-- Pantalla Nueva clase -->
+    <string name="titulo_nueva_clase">Nueva clase</string>
+    <string name="subtitulo_nueva_clase">Clases</string>
+    <string name="accion_volver">Volver</string>
+
+    <string name="etiqueta_ficha">Ficha</string>
+    <string name="etiqueta_tema">Tema</string>
+    <string name="etiqueta_fecha">Fecha</string>
+    <string name="etiqueta_descripcion">Descripción</string>
+
+    <string name="ejemplo_ficha">2879534</string>
+    <string name="ejemplo_tema">Bases de datos</string>
+    <string name="ejemplo_fecha">12/12/2026</string>
+    <string name="hint_descripcion">Ej.: se explicó el modelo relacional y se hizo un taller de consultas.</string>
+
+    <string name="boton_guardar">Guardar</string>
+
+    <!-- Validaciones -->
+    <string name="error_ficha_vacia">Ingresa la ficha</string>
+    <string name="error_tema_vacio">Ingresa el tema</string>
+    <string name="error_fecha_vacia">Ingresa la fecha</string>
+
+    <!-- Mensajes -->
+    <string name="mensaje_datos_validos">Datos válidos (aún no se guardan): ficha %1$s, tema %2$s, fecha %3$s</string>
 </resources>
