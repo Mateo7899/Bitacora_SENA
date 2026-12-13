@@ -17,10 +17,11 @@
     <string name="etiqueta_tema">Tema</string>
     <string name="etiqueta_fecha">Fecha</string>
     <string name="etiqueta_descripcion">Descripción</string>
+    <string name="accion_elegir_fecha">Elegir fecha</string>
 
-    <string name="ejemplo_ficha">2879534</string>
-    <string name="ejemplo_tema">Bases de datos</string>
-    <string name="ejemplo_fecha">12/12/2026</string>
+    <string name="hint_ficha">Ej.: 2879534</string>
+    <string name="hint_tema">Ej.: Bases de datos</string>
+    <string name="hint_fecha">Toca para elegir la fecha</string>
     <string name="hint_descripcion">Ej.: se explicó el modelo relacional y se hizo un taller de consultas.</string>
 
     <string name="boton_guardar">Guardar</string>
@@ -28,10 +29,10 @@
     <!-- Validaciones -->
     <string name="error_ficha_vacia">Ingresa la ficha</string>
     <string name="error_tema_vacio">Ingresa el tema</string>
-    <string name="error_fecha_vacia">Ingresa la fecha</string>
+    <string name="error_fecha_no_seleccionada">Selecciona la fecha</string>
 
     <!-- Mensajes -->
-    <string name="mensaje_datos_validos">Datos válidos (aún no se guardan): ficha %1$s, tema %2$s, fecha %3$s</string>
+    <string name="error_guardar_clase">No se pudo guardar la clase. Intenta de nuevo.</string>
 
     <!-- Pantallas vacías / navegación -->
     <string name="proximamente">Próximamente</string>
@@ -44,23 +45,7 @@
     <!-- Clases -->
     <string name="subtitulo_clases">Tus clases registradas</string>
     <string name="detalle_clase">Ficha %1$s · %2$s</string>
-
-    <!-- Clases de ejemplo (sin base de datos) -->
-    <string-array name="ejemplos_clase_tema" translatable="false">
-        <item>Taller de bases de datos</item>
-        <item>Guía de interfaces móviles</item>
-        <item>Proyecto formativo</item>
-    </string-array>
-    <string-array name="ejemplos_clase_ficha" translatable="false">
-        <item>2879534</item>
-        <item>2879534</item>
-        <item>2879488</item>
-    </string-array>
-    <string-array name="ejemplos_clase_fecha" translatable="false">
-        <item>12 dic</item>
-        <item>11 dic</item>
-        <item>10 dic</item>
-    </string-array>
+    <string name="vacio_clases">Aún no hay clases registradas.</string>
 
     <!-- Seguimientos -->
     <string name="subtitulo_seguimientos">Seguimientos de tus fichas</string>

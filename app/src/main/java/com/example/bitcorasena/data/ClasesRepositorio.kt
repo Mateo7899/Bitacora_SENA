@@ -1,0 +1,27 @@
+package com.example.bitcorasena.data
+
+import android.content.Context
+import kotlinx.coroutines.flow.Flow
+
+/**
+ * Envoltorio fino sobre el DAO: la interfaz que usan las pantallas.
+ */
+class ClasesRepositorio(private val dao: ClaseDao) {
+
+    suspend fun insertar(clase: Clase) = dao.insertar(clase)
+
+    fun observarTodas(): Flow<List<Clase>> = dao.observarTodas()
+
+    companion object {
+        @Volatile
+        private var instancia: ClasesRepositorio? = null
+
+        fun obtener(context: Context): ClasesRepositorio {
+            return instancia ?: synchronized(this) {
+                instancia ?: ClasesRepositorio(
+                    BitacoraDatabase.obtener(context.applicationContext).claseDao()
+                ).also { instancia = it }
+            }
+        }
+    }
+}

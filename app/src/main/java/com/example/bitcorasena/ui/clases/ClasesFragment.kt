@@ -4,15 +4,32 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.example.bitcorasena.R
+import com.example.bitcorasena.data.Clase
+import com.example.bitcorasena.data.ClasesRepositorio
 import com.example.bitcorasena.databinding.FragmentClasesBinding
 import com.example.bitcorasena.databinding.ItemClaseBinding
+import kotlinx.coroutines.launch
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.util.Locale
 
 class ClasesFragment : Fragment() {
 
     private var _binding: FragmentClasesBinding? = null
     private val binding get() = requireNotNull(_binding)
+
+    private val repositorio: ClasesRepositorio by lazy {
+        ClasesRepositorio.obtener(requireContext().applicationContext)
+    }
+
+    private val formatoFecha: DateTimeFormatter =
+        DateTimeFormatter.ofPattern("d MMM yyyy", Locale.forLanguageTag("es"))
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -29,7 +46,11 @@ class ClasesFragment : Fragment() {
         binding.encabezadoPantalla.tituloPantalla.text = getString(R.string.tab_clases)
         binding.encabezadoPantalla.subtituloPantalla.text = getString(R.string.subtitulo_clases)
 
-        cargarClasesDeEjemplo()
+        observarClases()
+
+        // El botón se deshabilita al navegar a Nueva clase; se repone de forma
+        // explícita cada vez que se crea la vista de esta pantalla.
+        binding.botonNuevaClase.isEnabled = true
 
         binding.botonNuevaClase.setOnClickListener {
             val actual = parentFragmentManager.findFragmentById(R.id.contenedor_pantallas)
@@ -51,28 +72,39 @@ class ClasesFragment : Fragment() {
     }
 
     /**
-     * Pinta las clases de ejemplo (sin base de datos) dentro de la lista.
-     * Los textos salen de recursos; no se usa Room ni repositorios todavía.
+     * La lista se refresca sola con el Flow de Room: al volver de Nueva clase
+     * el fragment vuelve a STARTED y recibe la lista actualizada.
      */
-    private fun cargarClasesDeEjemplo() {
+    private fun observarClases() {
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                repositorio.observarTodas().collect { clases ->
+                    pintarClases(clases)
+                }
+            }
+        }
+    }
+
+    private fun pintarClases(clases: List<Clase>) {
         binding.listaClases.removeAllViews()
 
-        val temas = resources.getStringArray(R.array.ejemplos_clase_tema)
-        val fichas = resources.getStringArray(R.array.ejemplos_clase_ficha)
-        val fechas = resources.getStringArray(R.array.ejemplos_clase_fecha)
-        val total = minOf(temas.size, fichas.size, fechas.size)
+        val hayClases = clases.isNotEmpty()
+        binding.listaClases.isVisible = hayClases
+        binding.textoVacio.isVisible = !hayClases
 
-        for (indice in 0 until total) {
+        clases.forEach { clase ->
             val item = ItemClaseBinding.inflate(layoutInflater, binding.listaClases, false)
-            item.textoTema.text = temas[indice]
+            item.textoTema.text = clase.tema
             item.textoDetalle.text = getString(
                 R.string.detalle_clase,
-                fichas[indice],
-                fechas[indice]
+                clase.ficha,
+                formatearFecha(clase.fecha)
             )
             binding.listaClases.addView(item.root)
         }
     }
+
+    private fun formatearFecha(fecha: LocalDate): String = fecha.format(formatoFecha)
 
     override fun onDestroyView() {
         super.onDestroyView()

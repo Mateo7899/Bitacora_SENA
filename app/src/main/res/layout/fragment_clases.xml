@@ -27,7 +27,19 @@
                 android:id="@+id/lista_clases"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical" />
+                android:orientation="vertical"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/texto_vacio"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:layout_gravity="center_horizontal"
+                android:padding="24dp"
+                android:text="@string/vacio_clases"
+                android:textAppearance="@style/TextAppearance.Sena.Etiqueta"
+                android:visibility="gone" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/boton_nueva_clase"

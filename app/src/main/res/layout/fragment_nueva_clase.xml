@@ -105,10 +105,11 @@
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/input_ficha"
                             android:layout_width="match_parent"
-                            android:layout_height="48dp"
+                            android:layout_height="wrap_content"
                             android:background="@null"
+                            android:hint="@string/hint_ficha"
                             android:inputType="number"
-                            android:text="@string/ejemplo_ficha"
+                            android:minHeight="48dp"
                             android:textAppearance="@style/TextAppearance.Sena.Input" />
 
                     </com.google.android.material.textfield.TextInputLayout>
@@ -131,10 +132,11 @@
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/input_tema"
                             android:layout_width="match_parent"
-                            android:layout_height="48dp"
+                            android:layout_height="wrap_content"
                             android:background="@null"
+                            android:hint="@string/hint_tema"
                             android:inputType="textCapSentences"
-                            android:text="@string/ejemplo_tema"
+                            android:minHeight="48dp"
                             android:textAppearance="@style/TextAppearance.Sena.Input" />
 
                     </com.google.android.material.textfield.TextInputLayout>
@@ -153,7 +155,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
-                        app:endIconContentDescription="@null"
+                        app:endIconContentDescription="@string/accion_elegir_fecha"
                         app:endIconDrawable="@drawable/ic_calendario"
                         app:endIconMode="custom"
                         app:endIconTint="@color/sena_texto_secundario">
@@ -161,10 +163,15 @@
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/input_fecha"
                             android:layout_width="match_parent"
-                            android:layout_height="48dp"
+                            android:layout_height="wrap_content"
                             android:background="@null"
-                            android:inputType="date"
-                            android:text="@string/ejemplo_fecha"
+                            android:clickable="true"
+                            android:cursorVisible="false"
+                            android:focusable="false"
+                            android:hint="@string/hint_fecha"
+                            android:inputType="none"
+                            android:longClickable="false"
+                            android:minHeight="48dp"
                             android:textAppearance="@style/TextAppearance.Sena.Input" />
 
                     </com.google.android.material.textfield.TextInputLayout>
