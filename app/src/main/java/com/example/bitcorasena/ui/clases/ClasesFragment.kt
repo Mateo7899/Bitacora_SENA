@@ -7,6 +7,7 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import com.example.bitcorasena.R
 import com.example.bitcorasena.databinding.FragmentClasesBinding
+import com.example.bitcorasena.databinding.ItemClaseBinding
 
 class ClasesFragment : Fragment() {
 
@@ -28,6 +29,8 @@ class ClasesFragment : Fragment() {
         binding.encabezadoPantalla.tituloPantalla.text = getString(R.string.tab_clases)
         binding.encabezadoPantalla.subtituloPantalla.text = getString(R.string.subtitulo_clases)
 
+        cargarClasesDeEjemplo()
+
         binding.botonNuevaClase.setOnClickListener {
             val actual = parentFragmentManager.findFragmentById(R.id.contenedor_pantallas)
             if (actual is NuevaClaseFragment) return@setOnClickListener
@@ -44,6 +47,30 @@ class ClasesFragment : Fragment() {
                 .replace(R.id.contenedor_pantallas, NuevaClaseFragment())
                 .addToBackStack(null)
                 .commit()
+        }
+    }
+
+    /**
+     * Pinta las clases de ejemplo (sin base de datos) dentro de la lista.
+     * Los textos salen de recursos; no se usa Room ni repositorios todavía.
+     */
+    private fun cargarClasesDeEjemplo() {
+        binding.listaClases.removeAllViews()
+
+        val temas = resources.getStringArray(R.array.ejemplos_clase_tema)
+        val fichas = resources.getStringArray(R.array.ejemplos_clase_ficha)
+        val fechas = resources.getStringArray(R.array.ejemplos_clase_fecha)
+        val total = minOf(temas.size, fichas.size, fechas.size)
+
+        for (indice in 0 until total) {
+            val item = ItemClaseBinding.inflate(layoutInflater, binding.listaClases, false)
+            item.textoTema.text = temas[indice]
+            item.textoDetalle.text = getString(
+                R.string.detalle_clase,
+                fichas[indice],
+                fechas[indice]
+            )
+            binding.listaClases.addView(item.root)
         }
     }
 

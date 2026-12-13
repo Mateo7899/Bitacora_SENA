@@ -43,8 +43,24 @@
 
     <!-- Clases -->
     <string name="subtitulo_clases">Tus clases registradas</string>
-    <string name="vacio_clases">Aún no hay clases</string>
-    <string name="clases_vacio_ayuda">Cuando registres una clase aparecerá en esta lista.</string>
+    <string name="detalle_clase">Ficha %1$s · %2$s</string>
+
+    <!-- Clases de ejemplo (sin base de datos) -->
+    <string-array name="ejemplos_clase_tema" translatable="false">
+        <item>Taller de bases de datos</item>
+        <item>Guía de interfaces móviles</item>
+        <item>Proyecto formativo</item>
+    </string-array>
+    <string-array name="ejemplos_clase_ficha" translatable="false">
+        <item>2879534</item>
+        <item>2879534</item>
+        <item>2879488</item>
+    </string-array>
+    <string-array name="ejemplos_clase_fecha" translatable="false">
+        <item>12 dic</item>
+        <item>11 dic</item>
+        <item>10 dic</item>
+    </string-array>
 
     <!-- Seguimientos -->
     <string name="subtitulo_seguimientos">Seguimientos de tus fichas</string>

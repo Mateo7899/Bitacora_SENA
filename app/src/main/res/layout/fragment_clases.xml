@@ -23,44 +23,11 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <com.google.android.material.card.MaterialCardView
-                style="@style/Widget.Sena.Card"
+            <LinearLayout
+                android:id="@+id/lista_clases"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_horizontal"
-                    android:orientation="vertical"
-                    android:padding="20dp">
-
-                    <ImageView
-                        android:layout_width="48dp"
-                        android:layout_height="48dp"
-                        android:importantForAccessibility="no"
-                        android:src="@drawable/ic_clases"
-                        app:tint="@color/sena_verde_oscuro" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:gravity="center"
-                        android:text="@string/vacio_clases"
-                        android:textAppearance="@style/TextAppearance.Sena.CuerpoMedio" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:gravity="center"
-                        android:text="@string/clases_vacio_ayuda"
-                        android:textAppearance="@style/TextAppearance.Sena.Caption" />
-
-                </LinearLayout>
-
-            </com.google.android.material.card.MaterialCardView>
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/boton_nueva_clase"
@@ -69,7 +36,7 @@
                 android:layout_height="52dp"
                 android:layout_marginTop="16dp"
                 android:text="@string/boton_nueva_clase"
-                app:icon="@drawable/ic_check" />
+                app:icon="@drawable/ic_agregar" />
 
         </LinearLayout>
 
