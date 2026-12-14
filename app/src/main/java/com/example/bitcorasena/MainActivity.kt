@@ -7,6 +7,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.FragmentManager
 import com.example.bitcorasena.databinding.ActivityMainBinding
 import com.example.bitcorasena.ui.clases.ClasesFragment
 import com.example.bitcorasena.ui.clases.NuevaClaseFragment
@@ -76,6 +77,10 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun abrirPestana(itemId: Int) {
+        // Con estado guardado no se pueden ejecutar transacciones; commitNow()
+        // lanzaría excepción, así que se sale sin tocar el contenedor.
+        if (supportFragmentManager.isStateSaved) return
+
         val fragmentActual = supportFragmentManager.findFragmentById(R.id.contenedor_pantallas)
         if (fragmentActual != null && correspondeAPestana(fragmentActual, itemId)) {
             return
@@ -86,7 +91,7 @@ class MainActivity : AppCompatActivity() {
         if (supportFragmentManager.backStackEntryCount > 0) {
             supportFragmentManager.popBackStackImmediate(
                 null,
-                androidx.fragment.app.FragmentManager.POP_BACK_STACK_INCLUSIVE
+                FragmentManager.POP_BACK_STACK_INCLUSIVE
             )
         }
 
@@ -108,11 +113,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun crearFragment(itemId: Int): Fragment {
         return when (itemId) {
-            R.id.nav_inicio -> InicioFragment.newInstance(
-                R.string.subtitulo_inicio,
-                R.string.vacio_inicio,
-                R.drawable.ic_inicio
-            )
+            R.id.nav_inicio -> InicioFragment()
 
             R.id.nav_clases -> ClasesFragment()
 
@@ -126,12 +127,58 @@ class MainActivity : AppCompatActivity() {
                 R.drawable.ic_perfil
             )
 
-            else -> InicioFragment.newInstance(
-                R.string.subtitulo_inicio,
-                R.string.vacio_inicio,
-                R.drawable.ic_inicio
-            )
+            else -> InicioFragment()
         }
+    }
+
+    private fun crearFormulario(itemId: Int): Fragment? {
+        return when (itemId) {
+            R.id.nav_clases -> NuevaClaseFragment()
+            R.id.nav_seguimientos -> NuevoSeguimientoFragment()
+            R.id.nav_observaciones -> NuevaObservacionFragment()
+            else -> null
+        }
+    }
+
+    /**
+     * Selecciona una pestaña de la barra inferior. La asignación dispara el
+     * listener de navegación y reutiliza la lógica existente de abrirPestana().
+     * Si la pestaña ya está seleccionada, el sistema no vuelve a notificar.
+     */
+    fun seleccionarPestana(itemId: Int) {
+        binding.barraInferior.bottomNavigation.selectedItemId = itemId
+    }
+
+    /**
+     * Abre el formulario de la pestaña indicada desde otra pantalla (por
+     * ejemplo, los accesos rápidos de Inicio). Primero selecciona la pestaña
+     * para dejar visible su lista base y luego apila el formulario encima.
+     *
+     * Se usa commit() (no commitNow()) porque addToBackStack es incompatible
+     * con commitNow(). El back stack se mantiene para que el botón atrás y el
+     * guardado exitoso vuelvan con popBackStack() a la lista de la pestaña.
+     */
+    fun abrirFormulario(itemId: Int) {
+        if (supportFragmentManager.isStateSaved) return
+
+        val formulario = crearFormulario(itemId) ?: return
+
+        // Evita reabrir el mismo formulario si ya quedó visible (doble toque rápido).
+        val actual = supportFragmentManager.findFragmentById(R.id.contenedor_pantallas)
+        if (actual != null && actual.javaClass == formulario.javaClass) return
+
+        // Deja activa la pestaña destino antes de apilar el formulario.
+        seleccionarPestana(itemId)
+
+        if (supportFragmentManager.isStateSaved) return
+
+        supportFragmentManager.beginTransaction()
+            .replace(R.id.contenedor_pantallas, formulario)
+            .addToBackStack(null)
+            .commit()
+        // Se ejecuta de inmediato para que el formulario quede aplicado y un
+        // segundo toque rápido lo detecte por javaClass antes de apilar otro.
+        supportFragmentManager.executePendingTransactions()
     }
 
     private fun correspondeAPestana(fragment: Fragment, itemId: Int): Boolean {

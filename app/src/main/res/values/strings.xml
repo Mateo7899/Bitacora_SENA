@@ -39,11 +39,17 @@
     <string name="proximamente">Próximamente</string>
     <string name="boton_nueva_clase">Nueva clase</string>
 
-    <!-- Inicio -->
+        <!-- Inicio -->
     <string name="subtitulo_inicio">Resumen de tu día</string>
-    <string name="vacio_inicio">Aquí verás tus clases recientes y tus observaciones pendientes.</string>
-
-    <!-- Clases -->
+    <string name="saludo_inicio">Hola, docente</string>
+    <string name="apoyo_saludo_inicio">Revisa tus clases de hoy y lo que está pendiente.</string>
+    <string name="resumen_clases_hoy">Clases de hoy</string>
+    <string name="resumen_observaciones_pendientes">Observaciones pendientes</string>
+    <string name="titulo_clases_recientes">Clases recientes</string>
+    <string name="accion_ver_todo">Ver todo</string>
+    <string name="accion_ver_todo_clases">Ver todo: clases</string>
+    <string name="accion_ver_todo_observaciones">Ver todo: observaciones</string>
+    <string name="vacio_observaciones_pendientes">No hay observaciones pendientes.</string><!-- Clases -->
     <string name="subtitulo_clases">Tus clases registradas</string>
     <string name="detalle_clase">Ficha %1$s · %2$s</string>
     <string name="vacio_clases">Aún no hay clases registradas.</string>
