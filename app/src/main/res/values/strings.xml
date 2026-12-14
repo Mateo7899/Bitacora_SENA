@@ -1,4 +1,4 @@
-﻿<resources>
+<resources>
     <string name="app_name">Bitácora SENA</string>
 
     <!-- Navegación inferior -->
@@ -50,8 +50,23 @@
 
     <!-- Seguimientos -->
     <string name="subtitulo_seguimientos">Seguimientos de tus fichas</string>
-    <string name="vacio_seguimientos">Aquí verás los seguimientos que registres.</string>
+    <string name="vacio_seguimientos">Aún no hay seguimientos registrados.</string>
+    <string name="boton_nuevo_seguimiento">Nuevo seguimiento</string>
+    <string name="detalle_seguimiento">Ficha %1$s · %2$s · %3$s</string>
+    <string name="estado_abierto">Abierto</string>
+    <string name="estado_cerrado">Cerrado</string>
+    <string name="accion_marcar_cerrado">Toca para marcarlo como cerrado</string>
+    <string name="accion_marcar_abierto">Toca para marcarlo como abierto</string>
+    <string name="error_cargar_seguimientos">No se pudieron cargar los seguimientos. Intenta de nuevo.</string>
+    <string name="error_actualizar_seguimiento">No se pudo cambiar el estado. Intenta de nuevo.</string>
 
+    <!-- Pantalla Nuevo seguimiento -->
+    <string name="titulo_nuevo_seguimiento">Nuevo seguimiento</string>
+    <string name="subtitulo_nuevo_seguimiento">Seguimientos</string>
+    <string name="etiqueta_detalle">Detalle</string>
+    <string name="hint_detalle_seguimiento">Ej.: se revisó el avance del proyecto formativo.</string>
+    <string name="error_detalle_vacio">Describe el seguimiento</string>
+    <string name="error_guardar_seguimiento">No se pudo guardar el seguimiento. Intenta de nuevo.</string>
     <!-- Observaciones -->
     <string name="subtitulo_observaciones">Lo que no se cumplió o falló</string>
     <string name="vacio_observaciones">Aún no hay observaciones registradas.</string>
