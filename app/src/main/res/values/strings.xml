@@ -1,4 +1,4 @@
-<resources>
+﻿<resources>
     <string name="app_name">Bitácora SENA</string>
 
     <!-- Navegación inferior -->
@@ -10,6 +10,7 @@
 
     <!-- Pantalla Nueva clase -->
     <string name="titulo_nueva_clase">Nueva clase</string>
+    <string name="titulo_editar_clase">Editar clase</string>
     <string name="subtitulo_nueva_clase">Clases</string>
     <string name="accion_volver">Volver</string>
 

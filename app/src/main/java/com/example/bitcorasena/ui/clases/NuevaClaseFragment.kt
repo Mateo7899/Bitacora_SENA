@@ -1,4 +1,4 @@
-package com.example.bitcorasena.ui.clases
+﻿package com.example.bitcorasena.ui.clases
 
 import android.os.Bundle
 import android.util.Log
@@ -25,7 +25,7 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 /**
- * Pantalla para registrar una nueva clase.
+ * Pantalla para registrar o editar una clase.
  * La fecha se elige con un selector de calendario y se guarda en Room.
  */
 class NuevaClaseFragment : Fragment() {
@@ -44,8 +44,16 @@ class NuevaClaseFragment : Fragment() {
     private var guardando = false
     private var pendienteVolver = false
 
+    // Edición: id de la clase cargada (0 = nueva clase).
+    private var claseId: Long = 0L
+    private var datosCargados = false
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        claseId = savedInstanceState?.getLong(ESTADO_CLASE_ID)
+            ?: arguments?.getLong(ARG_CLASE_ID, 0L)
+            ?: 0L
 
         // Conserva la fecha elegida y el regreso pendiente al rotar o al
         // recrear la pantalla.
@@ -53,11 +61,14 @@ class NuevaClaseFragment : Fragment() {
             ?.getString(ESTADO_FECHA_SELECCIONADA)
             ?.let(LocalDate::parse)
         pendienteVolver = savedInstanceState?.getBoolean(ESTADO_PENDIENTE_VOLVER) == true
+        datosCargados = savedInstanceState?.getBoolean(ESTADO_DATOS_CARGADOS) == true
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
 
+        outState.putLong(ESTADO_CLASE_ID, claseId)
+        outState.putBoolean(ESTADO_DATOS_CARGADOS, datosCargados)
         fechaSeleccionada?.let { fecha ->
             outState.putString(ESTADO_FECHA_SELECCIONADA, fecha.toString())
         }
@@ -80,12 +91,25 @@ class NuevaClaseFragment : Fragment() {
             requireActivity().onBackPressedDispatcher.onBackPressed()
         }
 
+        binding.tituloPantalla.text = getString(
+            if (esModoEdicion()) R.string.titulo_editar_clase else R.string.titulo_nueva_clase
+        )
+        binding.subtituloPantalla.text = getString(R.string.subtitulo_nueva_clase)
+
         configurarCampoFecha()
         // El diálogo del calendario se recrea tras un cambio de configuración:
         // hay que volver a engancharle el listener para que "Aceptar" guarde la
         // fecha elegida.
         reengancharSelectorFecha()
         fechaSeleccionada?.let { pintarFechaEnCampo(it) }
+
+        // En modo edición, carga desde BD solo si aún no se han cargado los datos.
+        // El flag datosCargados se persiste: tras rotación/recreación con datos ya
+        // cargados (o editados por el usuario) no se vuelve a consultar para no
+        // pisar cambios. Si la carga inicial se interrumpió o falló, sí reintenta.
+        if (esModoEdicion() && !datosCargados) {
+            cargarClaseParaEdicion()
+        }
 
         // Si el guardado anterior sigue en curso, el botón sigue deshabilitado.
         binding.botonGuardar.isEnabled = !guardando
@@ -175,6 +199,46 @@ class NuevaClaseFragment : Fragment() {
         binding.campoFecha.error = null
     }
 
+    private fun cargarClaseParaEdicion() {
+        val id = claseId
+        if (id <= 0L) return
+
+        // Se ata a la vista: si rota antes de terminar, se cancela y en la
+        // recreación se confía en el estado restaurado (sin reconsultar BD).
+        viewLifecycleOwner.lifecycleScope.launch {
+            try {
+                val clase = withContext(Dispatchers.IO) {
+                    repositorio.obtenerPorId(id)
+                }
+                // Si la vista ya no existe o ya hubo restauración/carga, no pisar.
+                val vista = _binding ?: return@launch
+                if (datosCargados) return@launch
+                if (clase == null) {
+                    // Se deshabilita guardar para evitar un update silencioso sin datos.
+                    vista.botonGuardar.isEnabled = false
+                    Snackbar.make(vista.root, R.string.error_cargar_clases, Snackbar.LENGTH_LONG)
+                        .show()
+                    return@launch
+                }
+
+                vista.inputFicha.setText(clase.ficha)
+                vista.inputTema.setText(clase.tema)
+                vista.inputDescripcion.setText(clase.descripcion)
+                fechaSeleccionada = clase.fecha
+                pintarFechaEnCampo(clase.fecha)
+                datosCargados = true
+            } catch (cancelacion: CancellationException) {
+                throw cancelacion
+            } catch (error: Exception) {
+                Log.e(ETIQUETA_LOG, "No se pudo cargar la clase para editar", error)
+                _binding?.let { vista ->
+                    Snackbar.make(vista.root, R.string.error_cargar_clases, Snackbar.LENGTH_LONG)
+                        .show()
+                }
+            }
+        }
+    }
+
     private fun guardarClase() {
         // Evita una doble inserción si se toca varias veces el botón.
         if (guardando) return
@@ -191,13 +255,6 @@ class NuevaClaseFragment : Fragment() {
 
         if (ficha.isEmpty() || tema.isEmpty() || fecha == null) return
 
-        val clase = Clase(
-            ficha = ficha,
-            tema = tema,
-            fecha = fecha,
-            descripcion = descripcion
-        )
-
         guardando = true
         binding.botonGuardar.isEnabled = false
 
@@ -206,7 +263,26 @@ class NuevaClaseFragment : Fragment() {
         lifecycleScope.launch {
             try {
                 withContext(Dispatchers.IO) {
-                    repositorio.insertar(clase)
+                    if (esModoEdicion()) {
+                        repositorio.actualizar(
+                            Clase(
+                                id = claseId,
+                                ficha = ficha,
+                                tema = tema,
+                                fecha = fecha,
+                                descripcion = descripcion
+                            )
+                        )
+                    } else {
+                        repositorio.insertar(
+                            Clase(
+                                ficha = ficha,
+                                tema = tema,
+                                fecha = fecha,
+                                descripcion = descripcion
+                            )
+                        )
+                    }
                 }
                 volverALaLista()
             } catch (cancelacion: CancellationException) {
@@ -233,6 +309,8 @@ class NuevaClaseFragment : Fragment() {
         }
     }
 
+    private fun esModoEdicion(): Boolean = claseId > 0L
+
     private fun TextInputLayout.mostrarError(vacio: Boolean, mensaje: Int) {
         error = if (vacio) getString(mensaje) else null
     }
@@ -246,6 +324,9 @@ class NuevaClaseFragment : Fragment() {
         private const val ETIQUETA_SELECTOR_FECHA = "selector_fecha"
         private const val ESTADO_FECHA_SELECCIONADA = "estado_fecha_seleccionada"
         private const val ESTADO_PENDIENTE_VOLVER = "estado_pendiente_volver"
+        private const val ESTADO_CLASE_ID = "estado_clase_id"
+        private const val ESTADO_DATOS_CARGADOS = "estado_datos_cargados"
         private const val ETIQUETA_LOG = "NuevaClaseFragment"
+        const val ARG_CLASE_ID = "clase_id"
     }
 }

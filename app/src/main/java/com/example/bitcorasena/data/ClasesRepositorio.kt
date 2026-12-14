@@ -1,4 +1,4 @@
-package com.example.bitcorasena.data
+﻿package com.example.bitcorasena.data
 
 import android.content.Context
 import kotlinx.coroutines.flow.Flow
@@ -9,6 +9,10 @@ import kotlinx.coroutines.flow.Flow
 class ClasesRepositorio(private val dao: ClaseDao) {
 
     suspend fun insertar(clase: Clase) = dao.insertar(clase)
+
+    suspend fun obtenerPorId(id: Long) = dao.obtenerPorId(id)
+
+    suspend fun actualizar(clase: Clase) = dao.actualizar(clase)
 
     fun observarTodas(): Flow<List<Clase>> = dao.observarTodas()
 

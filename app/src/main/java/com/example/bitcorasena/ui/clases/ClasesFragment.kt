@@ -1,4 +1,4 @@
-package com.example.bitcorasena.ui.clases
+﻿package com.example.bitcorasena.ui.clases
 
 import android.os.Bundle
 import android.util.Log
@@ -55,21 +55,7 @@ class ClasesFragment : Fragment() {
         binding.botonNuevaClase.isEnabled = true
 
         binding.botonNuevaClase.setOnClickListener {
-            val actual = parentFragmentManager.findFragmentById(R.id.contenedor_pantallas)
-            if (actual is NuevaClaseFragment) return@setOnClickListener
-            if (parentFragmentManager.isStateSaved) return@setOnClickListener
-
-            // Deshabilita el botón para evitar dobles toques mientras se procesa.
-            binding.botonNuevaClase.isEnabled = false
-
-            // commit() es asíncrono; por eso se deshabilita el botón para evitar
-            // dobles toques. No se usa commitNow() porque es incompatible con
-            // addToBackStack. addToBackStack se mantiene para que el botón atrás
-            // vuelva a la lista de Clases.
-            parentFragmentManager.beginTransaction()
-                .replace(R.id.contenedor_pantallas, NuevaClaseFragment())
-                .addToBackStack(null)
-                .commit()
+            abrirFormularioClase(null)
         }
     }
 
@@ -108,8 +94,37 @@ class ClasesFragment : Fragment() {
                 clase.ficha,
                 formatearFecha(clase.fecha)
             )
+            item.root.setOnClickListener {
+                abrirFormularioClase(clase.id)
+            }
             binding.listaClases.addView(item.root)
         }
+    }
+
+    private fun abrirFormularioClase(claseId: Long?) {
+        val actual = parentFragmentManager.findFragmentById(R.id.contenedor_pantallas)
+        if (actual is NuevaClaseFragment) return
+        if (parentFragmentManager.isStateSaved) return
+
+        // Deshabilita el botón para evitar dobles toques mientras se procesa.
+        binding.botonNuevaClase.isEnabled = false
+
+        val fragmento = NuevaClaseFragment().apply {
+            if (claseId != null) {
+                arguments = Bundle().apply {
+                    putLong(ARG_CLASE_ID, claseId)
+                }
+            }
+        }
+
+        // commit() es asíncrono; por eso se deshabilita el botón para evitar
+        // dobles toques. No se usa commitNow() porque es incompatible con
+        // addToBackStack. addToBackStack se mantiene para que el botón atrás
+        // vuelva a la lista de Clases.
+        parentFragmentManager.beginTransaction()
+            .replace(R.id.contenedor_pantallas, fragmento)
+            .addToBackStack(null)
+            .commit()
     }
 
     private fun formatearFecha(fecha: LocalDate): String = fecha.format(formatoFecha)
@@ -130,5 +145,6 @@ class ClasesFragment : Fragment() {
 
     companion object {
         private const val ETIQUETA_LOG = "ClasesFragment"
+        const val ARG_CLASE_ID = "clase_id"
     }
 }
