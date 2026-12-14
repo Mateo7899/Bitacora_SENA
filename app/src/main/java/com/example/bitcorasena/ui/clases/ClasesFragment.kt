@@ -1,6 +1,7 @@
 package com.example.bitcorasena.ui.clases
 
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -14,6 +15,7 @@ import com.example.bitcorasena.data.Clase
 import com.example.bitcorasena.data.ClasesRepositorio
 import com.example.bitcorasena.databinding.FragmentClasesBinding
 import com.example.bitcorasena.databinding.ItemClaseBinding
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -78,9 +80,14 @@ class ClasesFragment : Fragment() {
     private fun observarClases() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                repositorio.observarTodas().collect { clases ->
-                    pintarClases(clases)
-                }
+                repositorio.observarTodas()
+                    .catch { error ->
+                        Log.e(ETIQUETA_LOG, "No se pudieron cargar las clases", error)
+                        mostrarError()
+                    }
+                    .collect { clases ->
+                        pintarClases(clases)
+                    }
             }
         }
     }
@@ -91,6 +98,7 @@ class ClasesFragment : Fragment() {
         val hayClases = clases.isNotEmpty()
         binding.listaClases.isVisible = hayClases
         binding.textoVacio.isVisible = !hayClases
+        binding.textoVacio.text = getString(R.string.vacio_clases)
 
         clases.forEach { clase ->
             val item = ItemClaseBinding.inflate(layoutInflater, binding.listaClases, false)
@@ -106,8 +114,21 @@ class ClasesFragment : Fragment() {
 
     private fun formatearFecha(fecha: LocalDate): String = fecha.format(formatoFecha)
 
+    private fun mostrarError() {
+        _binding?.let { vista ->
+            vista.listaClases.removeAllViews()
+            vista.listaClases.isVisible = false
+            vista.textoVacio.isVisible = true
+            vista.textoVacio.text = getString(R.string.error_cargar_clases)
+        }
+    }
+
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
+    }
+
+    companion object {
+        private const val ETIQUETA_LOG = "ClasesFragment"
     }
 }

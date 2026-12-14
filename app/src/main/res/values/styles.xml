@@ -88,6 +88,25 @@
         <item name="android:textColorHint">@color/sena_texto_secundario</item>
     </style>
 
+    <!-- Control de estado de una observación (pastilla tocable de 48dp).
+         Por defecto usa el estado pendiente; la lista lo repinta según el estado real. -->
+    <style name="Widget.Sena.BotonEstado" parent="Widget.MaterialComponents.Button">
+        <item name="backgroundTint">@color/fondo_estado_pendiente</item>
+        <item name="android:textColor">@color/texto_estado_pendiente</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:elevation">0dp</item>
+        <item name="cornerRadius">24dp</item>
+        <item name="rippleColor">@color/sena_texto_secundario</item>
+    </style>
+
     <!-- Botón primario -->
     <style name="Widget.Sena.Boton" parent="Widget.MaterialComponents.Button">
         <item name="backgroundTint">@color/sena_verde</item>

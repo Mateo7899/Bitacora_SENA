@@ -11,6 +11,7 @@ import com.example.bitcorasena.databinding.ActivityMainBinding
 import com.example.bitcorasena.ui.clases.ClasesFragment
 import com.example.bitcorasena.ui.clases.NuevaClaseFragment
 import com.example.bitcorasena.ui.inicio.InicioFragment
+import com.example.bitcorasena.ui.observaciones.NuevaObservacionFragment
 import com.example.bitcorasena.ui.observaciones.ObservacionesFragment
 import com.example.bitcorasena.ui.perfil.PerfilFragment
 import com.example.bitcorasena.ui.seguimientos.SeguimientosFragment
@@ -120,11 +121,7 @@ class MainActivity : AppCompatActivity() {
                 R.drawable.ic_seguimientos
             )
 
-            R.id.nav_observaciones -> ObservacionesFragment.newInstance(
-                R.string.subtitulo_observaciones,
-                R.string.vacio_observaciones,
-                R.drawable.ic_observaciones
-            )
+            R.id.nav_observaciones -> ObservacionesFragment()
 
             R.id.nav_perfil -> PerfilFragment.newInstance(
                 R.string.subtitulo_perfil,
@@ -148,7 +145,11 @@ class MainActivity : AppCompatActivity() {
             // no se haga pop ni replace y se conserve lo digitado.
             R.id.nav_clases -> fragment is ClasesFragment || fragment is NuevaClaseFragment
             R.id.nav_seguimientos -> fragment is SeguimientosFragment
-            R.id.nav_observaciones -> fragment is ObservacionesFragment
+            // NuevaObservacionFragment es una pantalla hija de la pestaña
+            // Observaciones: se trata como "ya en Observaciones" para que al
+            // rotar/restaurar no se haga pop ni replace y se conserve lo digitado.
+            R.id.nav_observaciones -> fragment is ObservacionesFragment ||
+                fragment is NuevaObservacionFragment
             R.id.nav_perfil -> fragment is PerfilFragment
             else -> false
         }

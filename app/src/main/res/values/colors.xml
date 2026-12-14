@@ -11,5 +11,7 @@
     <color name="sena_verde_suave">#E8F5E0</color>
     <color name="sena_naranja">#F59E0B</color>
     <color name="sena_naranja_suave">#FFF4E5</color>
+    <color name="sena_naranja_texto">#B45309</color>
+    <color name="sena_verde_texto">#256B00</color>
     <color name="blanco">#FFFFFF</color>
 </resources>

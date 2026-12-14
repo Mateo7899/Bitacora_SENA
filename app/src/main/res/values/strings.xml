@@ -33,6 +33,7 @@
 
     <!-- Mensajes -->
     <string name="error_guardar_clase">No se pudo guardar la clase. Intenta de nuevo.</string>
+    <string name="error_cargar_clases">No se pudieron cargar las clases. Intenta de nuevo.</string>
 
     <!-- Pantallas vacías / navegación -->
     <string name="proximamente">Próximamente</string>
@@ -53,7 +54,33 @@
 
     <!-- Observaciones -->
     <string name="subtitulo_observaciones">Lo que no se cumplió o falló</string>
-    <string name="vacio_observaciones">Aquí verás las observaciones que registres.</string>
+    <string name="vacio_observaciones">Aún no hay observaciones registradas.</string>
+    <string name="boton_nueva_observacion">Nueva observación</string>
+    <string name="detalle_observacion">Ficha %1$s · %2$s · %3$s</string>
+    <string name="estado_pendiente">Pendiente</string>
+    <string name="estado_resuelta">Resuelta</string>
+    <string name="accion_marcar_resuelta">Toca para marcarla como resuelta</string>
+    <string name="accion_marcar_pendiente">Toca para marcarla como pendiente</string>
+    <string name="error_cargar_observaciones">No se pudieron cargar las observaciones. Intenta de nuevo.</string>
+    <string name="error_actualizar_observacion">No se pudo cambiar el estado. Intenta de nuevo.</string>
+
+    <!-- Pantalla Nueva observación -->
+    <string name="titulo_nueva_observacion">Nueva observación</string>
+    <string name="subtitulo_nueva_observacion">Observaciones</string>
+    <string name="etiqueta_clase">Clase</string>
+    <string name="etiqueta_estado">Estado</string>
+    <string name="hint_seleccionar_clase">Selecciona una clase</string>
+    <string name="hint_descripcion_observacion">Ej.: no se contó con los equipos para el taller.</string>
+    <string name="opcion_clase">Ficha %1$s · %2$s · %3$s</string>
+    <string name="accion_elegir_clase">Elegir una clase</string>
+
+    <!-- Validaciones de observaciones -->
+    <string name="error_clase_no_seleccionada">Selecciona una clase</string>
+    <string name="error_descripcion_vacia">Describe la observación</string>
+    <string name="error_sin_clases">No hay clases registradas. Crea una clase primero.</string>
+
+    <!-- Mensajes de observaciones -->
+    <string name="error_guardar_observacion">No se pudo guardar la observación. Intenta de nuevo.</string>
 
     <!-- Perfil -->
     <string name="subtitulo_perfil">Tu información</string>

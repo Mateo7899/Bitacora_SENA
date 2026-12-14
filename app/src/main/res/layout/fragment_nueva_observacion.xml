@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/sena_fondo"
+    android:orientation="vertical">
+
+    <!-- ===================== Header 72dp ===================== -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="72dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="20dp">
+
+        <FrameLayout
+            android:id="@+id/boton_atras"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:contentDescription="@string/accion_volver"
+            android:focusable="true"
+            android:padding="4dp">
+
+            <ImageButton
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="center"
+                android:background="@drawable/bg_boton_atras"
+                android:clickable="false"
+                android:focusable="false"
+                android:importantForAccessibility="no"
+                android:padding="10dp"
+                android:src="@drawable/ic_atras"
+                app:tint="@color/sena_verde_oscuro" />
+
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/titulo_pantalla"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/titulo_nueva_observacion"
+                android:textAppearance="@style/TextAppearance.Sena.Titulo" />
+
+            <TextView
+                android:id="@+id/subtitulo_pantalla"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/subtitulo_nueva_observacion"
+                android:textAppearance="@style/TextAppearance.Sena.Caption" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- ===================== Contenido desplazable ===================== -->
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:padding="20dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.Sena.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <!-- Clase -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/etiqueta_clase"
+                        android:textAppearance="@style/TextAppearance.Sena.Etiqueta" />
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/campo_clase"
+                        style="@style/Widget.Sena.Input"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        app:endIconContentDescription="@string/accion_elegir_clase"
+                        app:endIconMode="dropdown_menu"
+                        app:endIconTint="@color/sena_texto_secundario">
+
+                        <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                            android:id="@+id/input_clase"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@null"
+                            android:clickable="true"
+                            android:cursorVisible="false"
+                            android:focusable="false"
+                            android:focusableInTouchMode="false"
+                            android:hint="@string/hint_seleccionar_clase"
+                            android:inputType="none"
+                            android:longClickable="false"
+                            android:minHeight="48dp"
+                            android:textAppearance="@style/TextAppearance.Sena.Input" />
+
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <!-- Fecha -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:text="@string/etiqueta_fecha"
+                        android:textAppearance="@style/TextAppearance.Sena.Etiqueta" />
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/campo_fecha"
+                        style="@style/Widget.Sena.Input"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        app:endIconContentDescription="@string/accion_elegir_fecha"
+                        app:endIconDrawable="@drawable/ic_calendario"
+                        app:endIconMode="custom"
+                        app:endIconTint="@color/sena_texto_secundario">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/input_fecha"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@null"
+                            android:clickable="true"
+                            android:cursorVisible="false"
+                            android:focusable="false"
+                            android:hint="@string/hint_fecha"
+                            android:inputType="none"
+                            android:longClickable="false"
+                            android:minHeight="48dp"
+                            android:textAppearance="@style/TextAppearance.Sena.Input" />
+
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <!-- Descripción -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:text="@string/etiqueta_descripcion"
+                        android:textAppearance="@style/TextAppearance.Sena.Etiqueta" />
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/campo_descripcion"
+                        style="@style/Widget.Sena.Input"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        app:hintEnabled="false">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/input_descripcion"
+                            android:layout_width="match_parent"
+                            android:layout_height="120dp"
+                            android:background="@null"
+                            android:gravity="top|start"
+                            android:hint="@string/hint_descripcion_observacion"
+                            android:inputType="textMultiLine|textCapSentences"
+                            android:scrollbars="vertical"
+                            android:textAppearance="@style/TextAppearance.Sena.Input" />
+
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <!-- Estado -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:text="@string/etiqueta_estado"
+                        android:textAppearance="@style/TextAppearance.Sena.Etiqueta" />
+
+                    <com.google.android.material.chip.ChipGroup
+                        android:id="@+id/grupo_estado"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        app:chipSpacingHorizontal="8dp"
+                        app:selectionRequired="true"
+                        app:singleSelection="true">
+
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/chip_pendiente"
+                            style="@style/Widget.MaterialComponents.Chip.Choice"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:checked="true"
+                            android:text="@string/estado_pendiente"
+                            android:textColor="@color/texto_chip_pendiente"
+                            android:textSize="13sp"
+                            app:checkedIconVisible="false"
+                            app:chipBackgroundColor="@color/fondo_chip_pendiente"
+                            app:chipMinHeight="40dp"
+                            app:chipStrokeColor="@color/texto_chip_pendiente"
+                            app:chipStrokeWidth="1dp" />
+
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/chip_resuelta"
+                            style="@style/Widget.MaterialComponents.Chip.Choice"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/estado_resuelta"
+                            android:textColor="@color/texto_chip_resuelta"
+                            android:textSize="13sp"
+                            app:checkedIconVisible="false"
+                            app:chipBackgroundColor="@color/fondo_chip_resuelta"
+                            app:chipMinHeight="40dp"
+                            app:chipStrokeColor="@color/texto_chip_resuelta"
+                            app:chipStrokeWidth="1dp" />
+
+                    </com.google.android.material.chip.ChipGroup>
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/boton_guardar"
+                style="@style/Widget.Sena.Boton"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="16dp"
+                android:text="@string/boton_guardar"
+                app:icon="@drawable/ic_check" />
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+</LinearLayout>
