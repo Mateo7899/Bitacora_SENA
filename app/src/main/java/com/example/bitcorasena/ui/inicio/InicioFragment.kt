@@ -77,6 +77,10 @@ class InicioFragment : Fragment() {
             if (parentFragmentManager.isStateSaved) return@setOnClickListener
             (activity as? MainActivity)?.abrirFormulario(R.id.nav_observaciones)
         }
+        binding.accionHistorial.setOnClickListener {
+            if (parentFragmentManager.isStateSaved) return@setOnClickListener
+            (activity as? MainActivity)?.abrirHistorial()
+        }
 
         binding.botonVerTodasClases.setOnClickListener {
             (activity as? MainActivity)?.seleccionarPestana(R.id.nav_clases)

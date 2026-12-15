@@ -104,6 +104,30 @@
     <!-- Mensajes de observaciones -->
     <string name="error_guardar_observacion">No se pudo guardar la observación. Intenta de nuevo.</string>
 
+    <!-- Historial -->
+    <string name="titulo_historial">Historial</string>
+    <string name="subtitulo_historial">Consulta por ficha y fechas</string>
+    <string name="boton_historial">Historial</string>
+    <string name="etiqueta_ficha_filtro">Ficha</string>
+    <string name="etiqueta_fecha_desde">Desde</string>
+    <string name="etiqueta_fecha_hasta">Hasta</string>
+    <string name="hint_todas_las_fichas">Todas las fichas</string>
+    <string name="hint_fecha_desde">Desde</string>
+    <string name="hint_fecha_hasta">Hasta</string>
+    <string name="accion_limpiar_filtros">Limpiar filtros</string>
+    <string name="accion_elegir_fecha_desde">Elegir fecha desde</string>
+    <string name="accion_elegir_fecha_hasta">Elegir fecha hasta</string>
+    <string name="vacio_historial">No hay registros para mostrar.</string>
+    <string name="vacio_historial_filtros">No hay registros con esos filtros.</string>
+    <string name="error_cargar_historial">No se pudo cargar el historial. Intenta de nuevo.</string>
+    <string name="error_rango_fechas">La fecha "desde" no puede ser posterior a la fecha "hasta".</string>
+    <string name="tipo_historial_clase">Clase</string>
+    <string name="tipo_historial_seguimiento">Seguimiento</string>
+    <string name="tipo_historial_observacion">Observación</string>
+    <string name="detalle_historial_clase">Ficha %1$s · %2$s</string>
+    <string name="detalle_historial_seguimiento">Ficha %1$s · %2$s · %3$s</string>
+    <string name="detalle_historial_observacion">Ficha %1$s · %2$s · %3$s</string>
+
     <!-- Perfil -->
     <string name="subtitulo_perfil">Tu información</string>
     <string name="vacio_perfil">Aquí verás la información de tu perfil.</string>

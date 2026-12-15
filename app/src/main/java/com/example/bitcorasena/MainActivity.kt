@@ -11,6 +11,7 @@ import androidx.fragment.app.FragmentManager
 import com.example.bitcorasena.databinding.ActivityMainBinding
 import com.example.bitcorasena.ui.clases.ClasesFragment
 import com.example.bitcorasena.ui.clases.NuevaClaseFragment
+import com.example.bitcorasena.ui.historial.HistorialFragment
 import com.example.bitcorasena.ui.inicio.InicioFragment
 import com.example.bitcorasena.ui.observaciones.NuevaObservacionFragment
 import com.example.bitcorasena.ui.observaciones.ObservacionesFragment
@@ -181,9 +182,30 @@ class MainActivity : AppCompatActivity() {
         supportFragmentManager.executePendingTransactions()
     }
 
+    /**
+     * Abre la pantalla Historial apilada sobre Inicio. No crea una pestaña nueva.
+     */
+    fun abrirHistorial() {
+        if (supportFragmentManager.isStateSaved) return
+
+        val actual = supportFragmentManager.findFragmentById(R.id.contenedor_pantallas)
+        if (actual is HistorialFragment) return
+
+        // Deja activa la pestaña Inicio antes de apilar el historial.
+        seleccionarPestana(R.id.nav_inicio)
+
+        if (supportFragmentManager.isStateSaved) return
+
+        supportFragmentManager.beginTransaction()
+            .replace(R.id.contenedor_pantallas, HistorialFragment())
+            .addToBackStack(null)
+            .commit()
+        supportFragmentManager.executePendingTransactions()
+    }
+
     private fun correspondeAPestana(fragment: Fragment, itemId: Int): Boolean {
         return when (itemId) {
-            R.id.nav_inicio -> fragment is InicioFragment
+            R.id.nav_inicio -> fragment is InicioFragment || fragment is HistorialFragment
             // NuevaClaseFragment es una pantalla hija de la pestaña Clases: debe
             // tratarse como "ya en Clases" para que al rotar/restaurar la selección
             // no se haga pop ni replace y se conserve lo digitado.

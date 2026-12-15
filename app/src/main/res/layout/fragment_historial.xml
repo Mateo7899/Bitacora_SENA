@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/sena_fondo"
+    android:orientation="vertical">
+
+    <include
+        android:id="@+id/encabezado_pantalla"
+        layout="@layout/include_encabezado_pantalla" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:padding="20dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.Sena.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/etiqueta_ficha_filtro"
+                        android:textAppearance="@style/TextAppearance.Sena.Etiqueta" />
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/campo_ficha"
+                        style="@style/Widget.Sena.Input"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        app:endIconMode="dropdown_menu"
+                        app:endIconTint="@color/sena_texto_secundario">
+
+                        <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                            android:id="@+id/input_ficha"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@null"
+                            android:clickable="true"
+                            android:cursorVisible="false"
+                            android:focusable="false"
+                            android:focusableInTouchMode="false"
+                            android:hint="@string/hint_todas_las_fichas"
+                            android:inputType="none"
+                            android:longClickable="false"
+                            android:minHeight="48dp"
+                            android:textAppearance="@style/TextAppearance.Sena.Input" />
+
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:baselineAligned="false"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="6dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/etiqueta_fecha_desde"
+                                android:textAppearance="@style/TextAppearance.Sena.Etiqueta" />
+
+                            <com.google.android.material.textfield.TextInputLayout
+                                android:id="@+id/campo_fecha_desde"
+                                style="@style/Widget.Sena.Input"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="6dp"
+                                app:endIconContentDescription="@string/accion_elegir_fecha_desde"
+                                app:endIconDrawable="@drawable/ic_calendario"
+                                app:endIconMode="custom"
+                                app:endIconTint="@color/sena_texto_secundario">
+
+                                <com.google.android.material.textfield.TextInputEditText
+                                    android:id="@+id/input_fecha_desde"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:background="@null"
+                                    android:clickable="true"
+                                    android:cursorVisible="false"
+                                    android:focusable="false"
+                                    android:hint="@string/hint_fecha_desde"
+                                    android:inputType="none"
+                                    android:longClickable="false"
+                                    android:minHeight="48dp"
+                                    android:textAppearance="@style/TextAppearance.Sena.Input" />
+
+                            </com.google.android.material.textfield.TextInputLayout>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/etiqueta_fecha_hasta"
+                                android:textAppearance="@style/TextAppearance.Sena.Etiqueta" />
+
+                            <com.google.android.material.textfield.TextInputLayout
+                                android:id="@+id/campo_fecha_hasta"
+                                style="@style/Widget.Sena.Input"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="6dp"
+                                app:endIconContentDescription="@string/accion_elegir_fecha_hasta"
+                                app:endIconDrawable="@drawable/ic_calendario"
+                                app:endIconMode="custom"
+                                app:endIconTint="@color/sena_texto_secundario">
+
+                                <com.google.android.material.textfield.TextInputEditText
+                                    android:id="@+id/input_fecha_hasta"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:background="@null"
+                                    android:clickable="true"
+                                    android:cursorVisible="false"
+                                    android:focusable="false"
+                                    android:hint="@string/hint_fecha_hasta"
+                                    android:inputType="none"
+                                    android:longClickable="false"
+                                    android:minHeight="48dp"
+                                    android:textAppearance="@style/TextAppearance.Sena.Input" />
+
+                            </com.google.android.material.textfield.TextInputLayout>
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/boton_limpiar_filtros"
+                        style="@style/Widget.Sena.BotonTexto"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="end"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/accion_limpiar_filtros" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <LinearLayout
+                android:id="@+id/lista_historial"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:orientation="vertical" />
+
+            <TextView
+                android:id="@+id/texto_vacio"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:gravity="center"
+                android:padding="16dp"
+                android:text="@string/vacio_historial"
+                android:textAppearance="@style/TextAppearance.Sena.Etiqueta"
+                android:visibility="gone" />
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+</LinearLayout>
