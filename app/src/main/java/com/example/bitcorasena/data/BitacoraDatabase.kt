@@ -106,5 +106,16 @@ abstract class BitacoraDatabase : RoomDatabase() {
                     .also { instancia = it }
             }
         }
+
+        /**
+         * Cierra y limpia la instancia singleton. Se usa al importar una copia
+         * para liberar la conexión antes de reemplazar el archivo de BD.
+         */
+        fun cerrarInstancia() {
+            synchronized(this) {
+                instancia?.close()
+                instancia = null
+            }
+        }
     }
 }

@@ -149,4 +149,22 @@
     <string name="hint_nombre">Ej.: Luz Marina</string>
     <string name="hint_area_programa">Ej.: Análisis y desarrollo de software</string>
     <string name="mensaje_perfil_guardado">Perfil guardado</string>
+
+    <!-- Copia de seguridad -->
+    <string name="boton_exportar_copia">Exportar copia de seguridad</string>
+    <string name="boton_importar_copia">Importar copia</string>
+    <string name="titulo_exportar_copia">Exportar copia de seguridad</string>
+    <string name="titulo_importar_copia">Importar copia</string>
+    <string name="mensaje_confirmar_exportacion">Se guardará un archivo con todos tus datos (clases, seguimientos, observaciones y perfil). Este archivo contiene datos de estudiantes y debe guardarse en un lugar seguro.</string>
+    <string name="mensaje_confirmar_importacion">Se reemplazarán los datos actuales por los del archivo seleccionado. Solo debes importar archivos creados por esta app. Este archivo puede contener datos de estudiantes y debe guardarse en un lugar seguro. ¿Deseas continuar?</string>
+    <string name="accion_exportar">Exportar</string>
+    <string name="accion_importar">Importar</string>
+    <string name="dialogo_cancelar_copia">Cancelar</string>
+    <string name="mensaje_exportacion_exitosa">Copia de seguridad exportada correctamente.</string>
+    <string name="mensaje_importacion_exitosa">Copia importada correctamente. La app se reiniciará.</string>
+    <string name="error_exportar_copia">No se pudo exportar la copia de seguridad. Intenta de nuevo.</string>
+    <string name="error_importar_copia">No se pudo importar la copia. Verifica que el archivo sea válido.</string>
+    <string name="error_importar_copia_invalida">El archivo no es una copia válida de esta app o no es compatible.</string>
+    <string name="error_importar_copia_lectura">No se pudo leer el archivo seleccionado.</string>
+    <string name="mensaje_copia_en_proceso">Procesando copia de seguridad…</string>
 </resources>

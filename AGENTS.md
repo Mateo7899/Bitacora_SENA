@@ -19,6 +19,14 @@ El usuario es el docente, no el aprendiz.
 - Observaciones
 - Perfil
 
+## Perfil
+- El docente guarda su nombre y área o programa.
+- Botones: "Exportar copia de seguridad" e "Importar copia".
+- Exportar: guarda un archivo con todos los datos en el lugar que el docente elija (selector de archivos del sistema), asegurando que la base de datos quede consistente al exportar.
+- Importar: pide confirmación porque reemplaza los datos actuales; valida que el archivo sea de esta app y de una versión compatible; si falla no debe tocar los datos existentes; al importar con éxito reinicia la app.
+- El respaldo incluye nombre y área del Perfil y se restauran solo si el reemplazo de la base de datos salió bien.
+- El archivo de respaldo contiene datos de estudiantes y debe guardarse en un lugar seguro.
+
 ## Diseño
 - Android, 360x800. Fondo claro, tarjetas blancas redondeadas.
 - Color principal: verde SENA. Naranja para estados pendientes.
