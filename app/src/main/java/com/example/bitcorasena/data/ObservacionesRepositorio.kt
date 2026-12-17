@@ -10,6 +10,10 @@ class ObservacionesRepositorio(private val dao: ObservacionDao) {
 
     suspend fun insertar(observacion: Observacion) = dao.insertar(observacion)
 
+    suspend fun obtenerPorId(id: Long): Observacion? = dao.obtenerPorId(id)
+
+    suspend fun actualizar(observacion: Observacion) = dao.actualizar(observacion)
+
     suspend fun actualizarEstado(id: Long, estado: EstadoObservacion) =
         dao.actualizarEstado(id, estado)
 

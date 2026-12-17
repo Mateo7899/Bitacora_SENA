@@ -70,6 +70,7 @@
 
     <!-- Pantalla Nuevo seguimiento -->
     <string name="titulo_nuevo_seguimiento">Nuevo seguimiento</string>
+    <string name="titulo_editar_seguimiento">Editar seguimiento</string>
     <string name="subtitulo_nuevo_seguimiento">Seguimientos</string>
     <string name="etiqueta_detalle">Detalle</string>
     <string name="hint_detalle_seguimiento">Ej.: se revisó el avance del proyecto formativo.</string>
@@ -89,6 +90,7 @@
 
     <!-- Pantalla Nueva observación -->
     <string name="titulo_nueva_observacion">Nueva observación</string>
+    <string name="titulo_editar_observacion">Editar observación</string>
     <string name="subtitulo_nueva_observacion">Observaciones</string>
     <string name="etiqueta_clase">Clase</string>
     <string name="etiqueta_estado">Estado</string>

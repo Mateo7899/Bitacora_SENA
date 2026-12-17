@@ -64,19 +64,7 @@ class ObservacionesFragment : Fragment() {
         binding.botonNuevaObservacion.isEnabled = true
 
         binding.botonNuevaObservacion.setOnClickListener {
-            val actual = parentFragmentManager.findFragmentById(R.id.contenedor_pantallas)
-            if (actual is NuevaObservacionFragment) return@setOnClickListener
-            if (parentFragmentManager.isStateSaved) return@setOnClickListener
-
-            // Deshabilita el botón para evitar dobles toques mientras se procesa.
-            binding.botonNuevaObservacion.isEnabled = false
-
-            // commit() es asíncrono; addToBackStack se mantiene para que el
-            // botón atrás del sistema vuelva a la lista de Observaciones.
-            parentFragmentManager.beginTransaction()
-                .replace(R.id.contenedor_pantallas, NuevaObservacionFragment())
-                .addToBackStack(null)
-                .commit()
+            abrirFormularioObservacion(null)
         }
     }
 
@@ -127,6 +115,9 @@ class ObservacionesFragment : Fragment() {
             item.botonEstado.isEnabled = true
             item.botonEstado.setOnClickListener {
                 alternarEstado(item.botonEstado, observacion)
+            }
+            item.root.setOnClickListener {
+                abrirFormularioObservacion(observacion.id)
             }
 
             binding.listaObservaciones.addView(item.root)
@@ -203,6 +194,30 @@ class ObservacionesFragment : Fragment() {
         }
     }
 
+    private fun abrirFormularioObservacion(observacionId: Long?) {
+        val actual = parentFragmentManager.findFragmentById(R.id.contenedor_pantallas)
+        if (actual is NuevaObservacionFragment) return
+        if (parentFragmentManager.isStateSaved) return
+
+        // Deshabilita el bot��n para evitar dobles toques mientras se procesa.
+        binding.botonNuevaObservacion.isEnabled = false
+
+        val fragmento = NuevaObservacionFragment().apply {
+            if (observacionId != null) {
+                arguments = Bundle().apply {
+                    putLong(ARG_OBSERVACION_ID, observacionId)
+                }
+            }
+        }
+
+        // commit() es as��ncrono; addToBackStack se mantiene para que el
+        // bot��n atrǭs del sistema vuelva a la lista de Observaciones.
+        parentFragmentManager.beginTransaction()
+            .replace(R.id.contenedor_pantallas, fragmento)
+            .addToBackStack(null)
+            .commit()
+    }
+
     private fun mostrarError() {
         _binding?.let { vista ->
             vista.listaObservaciones.removeAllViews()
@@ -221,5 +236,6 @@ class ObservacionesFragment : Fragment() {
 
     companion object {
         private const val ETIQUETA_LOG = "ObservacionesFragment"
+        const val ARG_OBSERVACION_ID = "observacion_id"
     }
 }

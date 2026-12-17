@@ -34,7 +34,7 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 /**
- * Pantalla para registrar un nuevo seguimiento.
+ * Pantalla para registrar o editar un seguimiento.
  * La clase se elige de un desplegable (solo lectura), la fecha con un
  * selector de calendario y todo se guarda en Room.
  */
@@ -67,8 +67,16 @@ class NuevoSeguimientoFragment : Fragment() {
     private var guardando = false
     private var pendienteVolver = false
 
+    // Edición: id del seguimiento cargado (0 = nuevo seguimiento).
+    private var seguimientoId: Long = 0L
+    private var datosCargados = false
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        seguimientoId = savedInstanceState?.getLong(ESTADO_SEGUIMIENTO_ID)
+            ?: arguments?.getLong(ARG_SEGUIMIENTO_ID, 0L)
+            ?: 0L
 
         // Conserva la fecha, la clase y el estado al rotar o recrear la pantalla.
         fechaSeleccionada = savedInstanceState
@@ -82,11 +90,14 @@ class NuevoSeguimientoFragment : Fragment() {
             ?.let { nombre -> runCatching { EstadoSeguimiento.valueOf(nombre) }.getOrNull() }
             ?: EstadoSeguimiento.ABIERTO
         pendienteVolver = savedInstanceState?.getBoolean(ESTADO_PENDIENTE_VOLVER) == true
+        datosCargados = savedInstanceState?.getBoolean(ESTADO_DATOS_CARGADOS) == true
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
 
+        outState.putLong(ESTADO_SEGUIMIENTO_ID, seguimientoId)
+        outState.putBoolean(ESTADO_DATOS_CARGADOS, datosCargados)
         fechaSeleccionada?.let { fecha ->
             outState.putString(ESTADO_FECHA_SELECCIONADA, fecha.toString())
         }
@@ -111,6 +122,11 @@ class NuevoSeguimientoFragment : Fragment() {
             requireActivity().onBackPressedDispatcher.onBackPressed()
         }
 
+        binding.tituloPantalla.text = getString(
+            if (esModoEdicion()) R.string.titulo_editar_seguimiento else R.string.titulo_nuevo_seguimiento
+        )
+        binding.subtituloPantalla.text = getString(R.string.subtitulo_nuevo_seguimiento)
+
         configurarDesplegableClases()
         observarClases()
 
@@ -127,6 +143,14 @@ class NuevoSeguimientoFragment : Fragment() {
         fechaSeleccionada?.let { pintarFechaEnCampo(it) }
 
         configurarEstado()
+
+        // En modo edición, carga desde BD solo si aún no se han cargado los datos.
+        // El flag datosCargados se persiste: tras rotación/recreación con datos ya
+        // cargados (o editados por el usuario) no se vuelve a consultar para no
+        // pisar cambios. Si la carga inicial se interrumpió o falló, sí reintenta.
+        if (esModoEdicion() && !datosCargados) {
+            cargarSeguimientoParaEdicion()
+        }
 
         // El campo y el botón se habilitan cuando llega la primera lista de
         // clases (ver actualizarDesplegableClases()).
@@ -226,7 +250,7 @@ class NuevoSeguimientoFragment : Fragment() {
 
         binding.campoClase.isEnabled = true
         binding.campoClase.error = null
-        binding.botonGuardar.isEnabled = !guardando
+        binding.botonGuardar.isEnabled = puedeGuardarAhora()
 
         // Restaura o conserva la clase elegida si todavía existe.
         val indice = clases.indexOfFirst { clase -> clase.id == claseSeleccionadaId }
@@ -325,10 +349,57 @@ class NuevoSeguimientoFragment : Fragment() {
         binding.campoFecha.error = null
     }
 
+    private fun cargarSeguimientoParaEdicion() {
+        val id = seguimientoId
+        if (id <= 0L) return
+
+        // Se ata a la vista: si rota antes de terminar, se cancela y en la
+        // recreación se confía en el estado restaurado (sin reconsultar BD).
+        viewLifecycleOwner.lifecycleScope.launch {
+            try {
+                val seguimiento = withContext(Dispatchers.IO) {
+                    repositorio.obtenerPorId(id)
+                }
+                // Si la vista ya no existe o ya hubo restauración/carga, no pisar.
+                val vista = _binding ?: return@launch
+                if (datosCargados) return@launch
+                if (seguimiento == null) {
+                    // Se deshabilita guardar para evitar un update silencioso sin datos.
+                    vista.botonGuardar.isEnabled = false
+                    Snackbar.make(vista.root, R.string.error_cargar_seguimientos, Snackbar.LENGTH_LONG)
+                        .show()
+                    return@launch
+                }
+
+                fechaSeleccionada = seguimiento.fecha
+                pintarFechaEnCampo(seguimiento.fecha)
+                claseSeleccionadaId = seguimiento.claseId
+                estadoSeleccionado = seguimiento.estado
+                vista.inputDetalle.setText(seguimiento.detalle)
+                configurarEstado()
+                datosCargados = true
+
+                // Si las clases ya llegaron, repinta la selección visible.
+                if (clasesCargadas) {
+                    actualizarDesplegableClases()
+                }
+            } catch (cancelacion: CancellationException) {
+                throw cancelacion
+            } catch (error: Exception) {
+                Log.e(ETIQUETA_LOG, "No se pudo cargar el seguimiento para editar", error)
+                _binding?.let { vista ->
+                    Snackbar.make(vista.root, R.string.error_cargar_seguimientos, Snackbar.LENGTH_LONG)
+                        .show()
+                }
+            }
+        }
+    }
+
     private fun guardarSeguimiento() {
         // Evita una doble inserción si se toca varias veces el botón y no
         // permite guardar antes de que llegue la lista de clases.
         if (guardando || !clasesCargadas) return
+        if (esModoEdicion() && !datosCargados) return
 
         val detalle = binding.inputDetalle.text?.toString()?.trim().orEmpty()
         val fecha = fechaSeleccionada
@@ -348,6 +419,7 @@ class NuevoSeguimientoFragment : Fragment() {
         if (clase == null || fecha == null || detalle.isEmpty()) return
 
         val seguimiento = Seguimiento(
+            id = if (esModoEdicion()) seguimientoId else 0L,
             claseId = clase.id,
             fecha = fecha,
             detalle = detalle,
@@ -362,7 +434,11 @@ class NuevoSeguimientoFragment : Fragment() {
         lifecycleScope.launch {
             try {
                 withContext(Dispatchers.IO) {
-                    repositorio.insertar(seguimiento)
+                    if (esModoEdicion()) {
+                        repositorio.actualizar(seguimiento)
+                    } else {
+                        repositorio.insertar(seguimiento)
+                    }
                 }
                 volverALaLista()
             } catch (cancelacion: CancellationException) {
@@ -373,7 +449,7 @@ class NuevoSeguimientoFragment : Fragment() {
                 _binding?.let { vista ->
                     // Solo se rehabilita si la pantalla sigue en condiciones de
                     // guardar, igual que en actualizarDesplegableClases().
-                    vista.botonGuardar.isEnabled = clasesCargadas && clases.isNotEmpty()
+                    vista.botonGuardar.isEnabled = puedeGuardarAhora()
                     if (isAdded && vista.root.isAttachedToWindow) {
                         Snackbar.make(
                             vista.root,
@@ -408,6 +484,12 @@ class NuevoSeguimientoFragment : Fragment() {
             // Se reintenta en onResume para no perder el regreso.
             pendienteVolver = true
         }
+    }
+
+    private fun esModoEdicion(): Boolean = seguimientoId > 0L
+
+    private fun puedeGuardarAhora(): Boolean {
+        return !guardando && clasesCargadas && clases.isNotEmpty() && (!esModoEdicion() || datosCargados)
     }
 
     private fun TextInputLayout.mostrarError(vacio: Boolean, mensaje: Int) {
@@ -458,7 +540,10 @@ class NuevoSeguimientoFragment : Fragment() {
         private const val ESTADO_CLASE_SELECCIONADA = "estado_clase_seleccionada_seguimiento"
         private const val ESTADO_ESTADO = "estado_estado_seguimiento"
         private const val ESTADO_PENDIENTE_VOLVER = "estado_pendiente_volver_seguimiento"
+        private const val ESTADO_SEGUIMIENTO_ID = "estado_seguimiento_id"
+        private const val ESTADO_DATOS_CARGADOS = "estado_datos_cargados"
         private const val SIN_CLASE = -1L
         private const val ETIQUETA_LOG = "NuevoSeguimientoFragment"
+        const val ARG_SEGUIMIENTO_ID = "seguimiento_id"
     }
 }

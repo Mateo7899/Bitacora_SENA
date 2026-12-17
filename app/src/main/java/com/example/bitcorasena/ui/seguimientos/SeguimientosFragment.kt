@@ -1,4 +1,4 @@
-﻿package com.example.bitcorasena.ui.seguimientos
+package com.example.bitcorasena.ui.seguimientos
 
 import android.os.Bundle
 import android.util.Log
@@ -64,19 +64,7 @@ class SeguimientosFragment : Fragment() {
         binding.botonNuevoSeguimiento.isEnabled = true
 
         binding.botonNuevoSeguimiento.setOnClickListener {
-            val actual = parentFragmentManager.findFragmentById(R.id.contenedor_pantallas)
-            if (actual is NuevoSeguimientoFragment) return@setOnClickListener
-            if (parentFragmentManager.isStateSaved) return@setOnClickListener
-
-            // Deshabilita el botón para evitar dobles toques mientras se procesa.
-            binding.botonNuevoSeguimiento.isEnabled = false
-
-            // commit() es asíncrono; addToBackStack se mantiene para que el
-            // botón atrás del sistema vuelva a la lista de Seguimientos.
-            parentFragmentManager.beginTransaction()
-                .replace(R.id.contenedor_pantallas, NuevoSeguimientoFragment())
-                .addToBackStack(null)
-                .commit()
+            abrirFormularioSeguimiento(null)
         }
     }
 
@@ -127,6 +115,9 @@ class SeguimientosFragment : Fragment() {
             item.botonEstado.isEnabled = true
             item.botonEstado.setOnClickListener {
                 alternarEstado(item.botonEstado, seguimiento)
+            }
+            item.root.setOnClickListener {
+                abrirFormularioSeguimiento(seguimiento.id)
             }
 
             binding.listaSeguimientos.addView(item.root)
@@ -203,6 +194,30 @@ class SeguimientosFragment : Fragment() {
         }
     }
 
+    private fun abrirFormularioSeguimiento(seguimientoId: Long?) {
+        val actual = parentFragmentManager.findFragmentById(R.id.contenedor_pantallas)
+        if (actual is NuevoSeguimientoFragment) return
+        if (parentFragmentManager.isStateSaved) return
+
+        // Deshabilita el bot�n para evitar dobles toques mientras se procesa.
+        binding.botonNuevoSeguimiento.isEnabled = false
+
+        val fragmento = NuevoSeguimientoFragment().apply {
+            if (seguimientoId != null) {
+                arguments = Bundle().apply {
+                    putLong(ARG_SEGUIMIENTO_ID, seguimientoId)
+                }
+            }
+        }
+
+        // commit() es as�ncrono; addToBackStack se mantiene para que el
+        // bot�n atr�s del sistema vuelva a la lista de Seguimientos.
+        parentFragmentManager.beginTransaction()
+            .replace(R.id.contenedor_pantallas, fragmento)
+            .addToBackStack(null)
+            .commit()
+    }
+
     private fun mostrarError() {
         _binding?.let { vista ->
             vista.listaSeguimientos.removeAllViews()
@@ -221,5 +236,6 @@ class SeguimientosFragment : Fragment() {
 
     companion object {
         private const val ETIQUETA_LOG = "SeguimientosFragment"
+        const val ARG_SEGUIMIENTO_ID = "seguimiento_id"
     }
 }

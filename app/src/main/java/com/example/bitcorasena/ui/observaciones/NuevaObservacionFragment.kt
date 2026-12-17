@@ -1,4 +1,4 @@
-package com.example.bitcorasena.ui.observaciones
+﻿package com.example.bitcorasena.ui.observaciones
 
 import android.content.Context
 import android.os.Bundle
@@ -34,7 +34,7 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 /**
- * Pantalla para registrar una nueva observación.
+ * Pantalla para registrar o editar una observación.
  * La clase se elige de un desplegable (solo lectura), la fecha con un
  * selector de calendario y todo se guarda en Room.
  */
@@ -67,13 +67,21 @@ class NuevaObservacionFragment : Fragment() {
     private var guardando = false
     private var pendienteVolver = false
 
+    // Edición: id de la observación cargada (0 = nueva observación).
+    private var observacionId: Long = 0L
+    private var datosCargados = false
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        observacionId = savedInstanceState?.getLong(ESTADO_OBSERVACION_ID)
+            ?: arguments?.getLong(ARG_OBSERVACION_ID, 0L)
+            ?: 0L
 
         // Conserva la fecha, la clase y el estado al rotar o recrear la pantalla.
         fechaSeleccionada = savedInstanceState
             ?.getString(ESTADO_FECHA_SELECCIONADA)
-            ?.let(LocalDate::parse)
+            ?.let { runCatching { LocalDate.parse(it) }.getOrNull() }
         claseSeleccionadaId = savedInstanceState
             ?.getLong(ESTADO_CLASE_SELECCIONADA, SIN_CLASE)
             ?.takeIf { id -> id != SIN_CLASE }
@@ -82,11 +90,14 @@ class NuevaObservacionFragment : Fragment() {
             ?.let { nombre -> runCatching { EstadoObservacion.valueOf(nombre) }.getOrNull() }
             ?: EstadoObservacion.PENDIENTE
         pendienteVolver = savedInstanceState?.getBoolean(ESTADO_PENDIENTE_VOLVER) == true
+        datosCargados = savedInstanceState?.getBoolean(ESTADO_DATOS_CARGADOS) == true
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
 
+        outState.putLong(ESTADO_OBSERVACION_ID, observacionId)
+        outState.putBoolean(ESTADO_DATOS_CARGADOS, datosCargados)
         fechaSeleccionada?.let { fecha ->
             outState.putString(ESTADO_FECHA_SELECCIONADA, fecha.toString())
         }
@@ -111,6 +122,11 @@ class NuevaObservacionFragment : Fragment() {
             requireActivity().onBackPressedDispatcher.onBackPressed()
         }
 
+        binding.tituloPantalla.text = getString(
+            if (esModoEdicion()) R.string.titulo_editar_observacion else R.string.titulo_nueva_observacion
+        )
+        binding.subtituloPantalla.text = getString(R.string.subtitulo_nueva_observacion)
+
         configurarDesplegableClases()
         observarClases()
 
@@ -127,6 +143,14 @@ class NuevaObservacionFragment : Fragment() {
         fechaSeleccionada?.let { pintarFechaEnCampo(it) }
 
         configurarEstado()
+
+        // En modo edición, carga desde BD solo si aún no se han cargado los datos.
+        // El flag datosCargados se persiste: tras rotación/recreación con datos ya
+        // cargados (o editados por el usuario) no se vuelve a consultar para no
+        // pisar cambios. Si la carga inicial se interrumpió o falló, sí reintenta.
+        if (esModoEdicion() && !datosCargados) {
+            cargarObservacionParaEdicion()
+        }
 
         // El campo y el botón se habilitan cuando llega la primera lista de
         // clases (ver actualizarDesplegableClases()).
@@ -226,7 +250,7 @@ class NuevaObservacionFragment : Fragment() {
 
         binding.campoClase.isEnabled = true
         binding.campoClase.error = null
-        binding.botonGuardar.isEnabled = !guardando
+        binding.botonGuardar.isEnabled = puedeGuardarAhora()
 
         // Restaura o conserva la clase elegida si todavía existe.
         val indice = clases.indexOfFirst { clase -> clase.id == claseSeleccionadaId }
@@ -326,10 +350,57 @@ class NuevaObservacionFragment : Fragment() {
         binding.campoFecha.error = null
     }
 
+    private fun cargarObservacionParaEdicion() {
+        val id = observacionId
+        if (id <= 0L) return
+
+        // Se ata a la vista: si rota antes de terminar, se cancela y en la
+        // recreación se confía en el estado restaurado (sin reconsultar BD).
+        viewLifecycleOwner.lifecycleScope.launch {
+            try {
+                val observacion = withContext(Dispatchers.IO) {
+                    repositorio.obtenerPorId(id)
+                }
+                // Si la vista ya no existe o ya hubo restauración/carga, no pisar.
+                val vista = _binding ?: return@launch
+                if (datosCargados) return@launch
+                if (observacion == null) {
+                    // Se deshabilita guardar para evitar un update silencioso sin datos.
+                    vista.botonGuardar.isEnabled = false
+                    Snackbar.make(vista.root, R.string.error_cargar_observaciones, Snackbar.LENGTH_LONG)
+                        .show()
+                    return@launch
+                }
+
+                fechaSeleccionada = observacion.fecha
+                pintarFechaEnCampo(observacion.fecha)
+                claseSeleccionadaId = observacion.claseId
+                estadoSeleccionado = observacion.estado
+                vista.inputDescripcion.setText(observacion.descripcion)
+                configurarEstado()
+                datosCargados = true
+
+                // Si las clases ya llegaron, repinta la selección visible.
+                if (clasesCargadas) {
+                    actualizarDesplegableClases()
+                }
+            } catch (cancelacion: CancellationException) {
+                throw cancelacion
+            } catch (error: Exception) {
+                Log.e(ETIQUETA_LOG, "No se pudo cargar la observación para editar", error)
+                _binding?.let { vista ->
+                    Snackbar.make(vista.root, R.string.error_cargar_observaciones, Snackbar.LENGTH_LONG)
+                        .show()
+                }
+            }
+        }
+    }
+
     private fun guardarObservacion() {
         // Evita una doble inserción si se toca varias veces el botón y no
         // permite guardar antes de que llegue la lista de clases.
         if (guardando || !clasesCargadas) return
+        if (esModoEdicion() && !datosCargados) return
 
         val descripcion = binding.inputDescripcion.text?.toString()?.trim().orEmpty()
         val fecha = fechaSeleccionada
@@ -349,6 +420,7 @@ class NuevaObservacionFragment : Fragment() {
         if (clase == null || fecha == null || descripcion.isEmpty()) return
 
         val observacion = Observacion(
+            id = if (esModoEdicion()) observacionId else 0L,
             claseId = clase.id,
             fecha = fecha,
             descripcion = descripcion,
@@ -363,7 +435,11 @@ class NuevaObservacionFragment : Fragment() {
         lifecycleScope.launch {
             try {
                 withContext(Dispatchers.IO) {
-                    repositorio.insertar(observacion)
+                    if (esModoEdicion()) {
+                        repositorio.actualizar(observacion)
+                    } else {
+                        repositorio.insertar(observacion)
+                    }
                 }
                 volverALaLista()
             } catch (cancelacion: CancellationException) {
@@ -374,7 +450,7 @@ class NuevaObservacionFragment : Fragment() {
                 _binding?.let { vista ->
                     // Solo se rehabilita si la pantalla sigue en condiciones de
                     // guardar, igual que en actualizarDesplegableClases().
-                    vista.botonGuardar.isEnabled = clasesCargadas && clases.isNotEmpty()
+                    vista.botonGuardar.isEnabled = puedeGuardarAhora()
                     Snackbar.make(
                         vista.root,
                         R.string.error_guardar_observacion,
@@ -407,6 +483,12 @@ class NuevaObservacionFragment : Fragment() {
             // Se reintenta en onResume para no perder el regreso.
             pendienteVolver = true
         }
+    }
+
+    private fun esModoEdicion(): Boolean = observacionId > 0L
+
+    private fun puedeGuardarAhora(): Boolean {
+        return !guardando && clasesCargadas && clases.isNotEmpty() && (!esModoEdicion() || datosCargados)
     }
 
     private fun TextInputLayout.mostrarError(vacio: Boolean, mensaje: Int) {
@@ -457,7 +539,10 @@ class NuevaObservacionFragment : Fragment() {
         private const val ESTADO_CLASE_SELECCIONADA = "estado_clase_seleccionada"
         private const val ESTADO_ESTADO = "estado_estado"
         private const val ESTADO_PENDIENTE_VOLVER = "estado_pendiente_volver"
+        private const val ESTADO_OBSERVACION_ID = "estado_observacion_id"
+        private const val ESTADO_DATOS_CARGADOS = "estado_datos_cargados"
         private const val SIN_CLASE = -1L
         private const val ETIQUETA_LOG = "NuevaObservacionFragment"
+        const val ARG_OBSERVACION_ID = "observacion_id"
     }
 }

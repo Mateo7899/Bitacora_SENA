@@ -10,6 +10,10 @@ class SeguimientosRepositorio(private val dao: SeguimientoDao) {
 
     suspend fun insertar(seguimiento: Seguimiento) = dao.insertar(seguimiento)
 
+    suspend fun obtenerPorId(id: Long): Seguimiento? = dao.obtenerPorId(id)
+
+    suspend fun actualizar(seguimiento: Seguimiento) = dao.actualizar(seguimiento)
+
     suspend fun actualizarEstado(id: Long, estado: EstadoSeguimiento) =
         dao.actualizarEstado(id, estado)
 
