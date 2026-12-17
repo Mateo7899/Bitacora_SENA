@@ -18,6 +18,7 @@ import com.example.bitcorasena.data.ClasesRepositorio
 import com.example.bitcorasena.data.EstadoObservacion
 import com.example.bitcorasena.data.ObservacionConClase
 import com.example.bitcorasena.data.ObservacionesRepositorio
+import com.example.bitcorasena.data.PerfilLocal
 import com.example.bitcorasena.databinding.FragmentInicioBinding
 import com.example.bitcorasena.databinding.ItemClaseBinding
 import com.example.bitcorasena.databinding.ItemObservacionBinding
@@ -42,6 +43,10 @@ class InicioFragment : Fragment() {
         ObservacionesRepositorio.obtener(requireContext().applicationContext)
     }
 
+    private val perfilLocal: PerfilLocal by lazy {
+        PerfilLocal(requireContext())
+    }
+
     private val formatoFecha: DateTimeFormatter =
         DateTimeFormatter.ofPattern("d MMM yyyy", Locale.forLanguageTag("es"))
 
@@ -60,8 +65,26 @@ class InicioFragment : Fragment() {
         binding.encabezadoPantalla.tituloPantalla.text = getString(R.string.tab_inicio)
         binding.encabezadoPantalla.subtituloPantalla.text = getString(R.string.subtitulo_inicio)
 
+        actualizarSaludo()
         configurarAcciones()
         observarResumen()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Refresca el saludo al volver de Perfil (el nombre puede haber cambiado).
+        if (_binding != null) {
+            actualizarSaludo()
+        }
+    }
+
+    private fun actualizarSaludo() {
+        val nombre = perfilLocal.obtenerNombre().trim()
+        binding.textoSaludo.text = if (nombre.isNotEmpty()) {
+            getString(R.string.saludo_inicio_con_nombre, nombre)
+        } else {
+            getString(R.string.saludo_inicio)
+        }
     }
 
     private fun configurarAcciones() {

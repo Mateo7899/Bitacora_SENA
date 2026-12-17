@@ -1,4 +1,4 @@
-﻿<resources>
+<resources>
     <string name="app_name">Bitácora SENA</string>
 
     <!-- Navegación inferior -->
@@ -43,6 +43,7 @@
         <!-- Inicio -->
     <string name="subtitulo_inicio">Resumen de tu día</string>
     <string name="saludo_inicio">Hola, docente</string>
+    <string name="saludo_inicio_con_nombre">Hola, profe %1$s</string>
     <string name="apoyo_saludo_inicio">Revisa tus clases de hoy y lo que está pendiente.</string>
     <string name="resumen_clases_hoy">Clases de hoy</string>
     <string name="resumen_observaciones_pendientes">Observaciones pendientes</string>
@@ -130,5 +131,9 @@
 
     <!-- Perfil -->
     <string name="subtitulo_perfil">Tu información</string>
-    <string name="vacio_perfil">Aquí verás la información de tu perfil.</string>
+    <string name="etiqueta_nombre">Nombre</string>
+    <string name="etiqueta_area_programa">Área o programa</string>
+    <string name="hint_nombre">Ej.: Luz Marina</string>
+    <string name="hint_area_programa">Ej.: Análisis y desarrollo de software</string>
+    <string name="mensaje_perfil_guardado">Perfil guardado</string>
 </resources>

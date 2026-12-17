@@ -122,11 +122,7 @@ class MainActivity : AppCompatActivity() {
 
             R.id.nav_observaciones -> ObservacionesFragment()
 
-            R.id.nav_perfil -> PerfilFragment.newInstance(
-                R.string.subtitulo_perfil,
-                R.string.vacio_perfil,
-                R.drawable.ic_perfil
-            )
+            R.id.nav_perfil -> PerfilFragment.newInstance()
 
             else -> InicioFragment()
         }
