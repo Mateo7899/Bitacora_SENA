@@ -1,4 +1,4 @@
-package com.example.bitcorasena.data
+ï»¿package com.example.bitcorasena.data
 
 import androidx.room.Dao
 import androidx.room.Insert
@@ -22,8 +22,11 @@ interface SeguimientoDao {
     @Query("UPDATE seguimientos SET estado = :estado WHERE id = :id")
     suspend fun actualizarEstado(id: Long, estado: EstadoSeguimiento)
 
+    @Query("DELETE FROM seguimientos WHERE id = :id")
+    suspend fun eliminarPorId(id: Long)
+
     /**
-     * Seguimientos más recientes primero. A igual fecha, gana el último
+     * Seguimientos mï¿½s recientes primero. A igual fecha, gana el ï¿½ltimo
      * registrado.
      */
     @Transaction

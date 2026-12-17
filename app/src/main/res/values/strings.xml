@@ -106,6 +106,17 @@
 
     <!-- Mensajes de observaciones -->
     <string name="error_guardar_observacion">No se pudo guardar la observación. Intenta de nuevo.</string>
+    <string name="boton_eliminar">Eliminar</string>
+    <string name="dialogo_eliminar_titulo">Confirmar eliminación</string>
+    <string name="dialogo_eliminar_observacion">¿Seguro que deseas eliminar esta observación? Esta acción no se puede deshacer.</string>
+    <string name="dialogo_eliminar_seguimiento">¿Seguro que deseas eliminar este seguimiento? Esta acción no se puede deshacer.</string>
+    <string name="dialogo_eliminar_clase">¿Seguro que deseas eliminar esta clase? Esta acción no se puede deshacer.</string>
+    <string name="dialogo_cancelar">Cancelar</string>
+    <string name="dialogo_confirmar_eliminar">Eliminar</string>
+    <string name="error_eliminar_observacion">No se pudo eliminar la observación. Intenta de nuevo.</string>
+    <string name="error_eliminar_seguimiento">No se pudo eliminar el seguimiento. Intenta de nuevo.</string>
+    <string name="error_eliminar_clase">No se pudo eliminar la clase. Intenta de nuevo.</string>
+    <string name="error_clase_tiene_dependencias">No se puede borrar esta clase porque tiene %1$d observaci�n(es) y %2$d seguimiento(s) asociados.</string>
 
     <!-- Historial -->
     <string name="titulo_historial">Historial</string>

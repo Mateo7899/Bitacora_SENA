@@ -1,4 +1,4 @@
-﻿package com.example.bitcorasena.ui.seguimientos
+package com.example.bitcorasena.ui.seguimientos
 
 import android.content.Context
 import android.os.Bundle
@@ -20,10 +20,12 @@ import com.example.bitcorasena.data.Seguimiento
 import com.example.bitcorasena.data.SeguimientosRepositorio
 import com.example.bitcorasena.databinding.FragmentNuevoSeguimientoBinding
 import com.google.android.material.datepicker.MaterialDatePicker
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.textfield.TextInputLayout
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -65,6 +67,7 @@ class NuevoSeguimientoFragment : Fragment() {
     private var fechaSeleccionada: LocalDate? = null
     private var estadoSeleccionado: EstadoSeguimiento = EstadoSeguimiento.ABIERTO
     private var guardando = false
+    private var eliminando = false
     private var pendienteVolver = false
 
     // Edición: id del seguimiento cargado (0 = nuevo seguimiento).
@@ -154,6 +157,8 @@ class NuevoSeguimientoFragment : Fragment() {
 
         // El campo y el botón se habilitan cuando llega la primera lista de
         // clases (ver actualizarDesplegableClases()).
+        configurarBotonEliminar()
+
         binding.botonGuardar.setOnClickListener {
             guardarSeguimiento()
         }
@@ -378,6 +383,7 @@ class NuevoSeguimientoFragment : Fragment() {
                 vista.inputDetalle.setText(seguimiento.detalle)
                 configurarEstado()
                 datosCargados = true
+                configurarBotonEliminar()
 
                 // Si las clases ya llegaron, repinta la selección visible.
                 if (clasesCargadas) {
@@ -428,19 +434,22 @@ class NuevoSeguimientoFragment : Fragment() {
 
         guardando = true
         binding.botonGuardar.isEnabled = false
+        binding.botonEliminar.isEnabled = false
 
         // El guardado se ata al ciclo de vida del fragment y no al de la vista:
-        // así una recreación de la vista no lo interrumpe ni permite guardar dos veces.
+        // as� una recreaci�n de la vista no lo interrumpe ni permite guardar dos veces.
         lifecycleScope.launch {
             try {
-                withContext(Dispatchers.IO) {
-                    if (esModoEdicion()) {
-                        repositorio.actualizar(seguimiento)
-                    } else {
-                        repositorio.insertar(seguimiento)
+                withContext(NonCancellable) {
+                    withContext(Dispatchers.IO) {
+                        if (esModoEdicion()) {
+                            repositorio.actualizar(seguimiento)
+                        } else {
+                            repositorio.insertar(seguimiento)
+                        }
                     }
+                    volverALaLista()
                 }
-                volverALaLista()
             } catch (cancelacion: CancellationException) {
                 throw cancelacion
             } catch (error: Exception) {
@@ -450,6 +459,7 @@ class NuevoSeguimientoFragment : Fragment() {
                     // Solo se rehabilita si la pantalla sigue en condiciones de
                     // guardar, igual que en actualizarDesplegableClases().
                     vista.botonGuardar.isEnabled = puedeGuardarAhora()
+                    configurarBotonEliminar()
                     if (isAdded && vista.root.isAttachedToWindow) {
                         Snackbar.make(
                             vista.root,
@@ -461,7 +471,6 @@ class NuevoSeguimientoFragment : Fragment() {
             }
         }
     }
-
     private fun volverALaLista() {
         if (isAdded && !parentFragmentManager.isStateSaved) {
             pendienteVolver = false
@@ -488,8 +497,70 @@ class NuevoSeguimientoFragment : Fragment() {
 
     private fun esModoEdicion(): Boolean = seguimientoId > 0L
 
+    private fun configurarBotonEliminar() {
+        val mostrar = esModoEdicion() && datosCargados
+        binding.botonEliminar.visibility = if (mostrar) View.VISIBLE else View.GONE
+        binding.botonEliminar.isEnabled = mostrar && !eliminando && !guardando
+        binding.botonEliminar.setOnClickListener {
+            confirmarEliminacion()
+        }
+    }
+
+    private fun confirmarEliminacion() {
+        if (!esModoEdicion() || !datosCargados || eliminando || guardando) return
+        val dialogo = MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.dialogo_eliminar_titulo)
+            .setMessage(R.string.dialogo_eliminar_seguimiento)
+            .setNegativeButton(R.string.dialogo_cancelar, null)
+            .setPositiveButton(R.string.dialogo_confirmar_eliminar) { _, _ ->
+                eliminarSeguimiento()
+            }
+            .create()
+        dialogo.setOnShowListener {
+            dialogo.getButton(android.app.AlertDialog.BUTTON_POSITIVE)
+                .setTextColor(requireContext().getColor(R.color.sena_rojo))
+        }
+        dialogo.show()
+    }
+
+    private fun eliminarSeguimiento() {
+        val id = seguimientoId
+        if (!esModoEdicion() || !datosCargados || eliminando || guardando || id <= 0L) return
+
+        eliminando = true
+        binding.botonEliminar.isEnabled = false
+        binding.botonGuardar.isEnabled = false
+
+        // lifecycleScope (no viewLifecycleOwner) para que el borrado sobreviva a recreaci�n de vista.
+        lifecycleScope.launch {
+            try {
+                withContext(NonCancellable) {
+                    withContext(Dispatchers.IO) {
+                        repositorio.eliminar(id)
+                    }
+                    volverALaLista()
+                }
+            } catch (cancelacion: CancellationException) {
+                throw cancelacion
+            } catch (error: Exception) {
+                Log.e(ETIQUETA_LOG, "No se pudo eliminar el seguimiento", error)
+                eliminando = false
+                _binding?.let { vista ->
+                    configurarBotonEliminar()
+                    vista.botonGuardar.isEnabled = puedeGuardarAhora()
+                    if (isAdded && vista.root.isAttachedToWindow) {
+                        Snackbar.make(
+                            vista.root,
+                            R.string.error_eliminar_seguimiento,
+                            Snackbar.LENGTH_LONG
+                        ).show()
+                    }
+                }
+            }
+        }
+    }
     private fun puedeGuardarAhora(): Boolean {
-        return !guardando && clasesCargadas && clases.isNotEmpty() && (!esModoEdicion() || datosCargados)
+        return !guardando && !eliminando && clasesCargadas && clases.isNotEmpty() && (!esModoEdicion() || datosCargados)
     }
 
     private fun TextInputLayout.mostrarError(vacio: Boolean, mensaje: Int) {

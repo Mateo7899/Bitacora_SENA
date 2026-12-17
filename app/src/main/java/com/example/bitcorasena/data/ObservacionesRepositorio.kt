@@ -1,4 +1,4 @@
-package com.example.bitcorasena.data
+﻿package com.example.bitcorasena.data
 
 import android.content.Context
 import kotlinx.coroutines.flow.Flow
@@ -16,6 +16,8 @@ class ObservacionesRepositorio(private val dao: ObservacionDao) {
 
     suspend fun actualizarEstado(id: Long, estado: EstadoObservacion) =
         dao.actualizarEstado(id, estado)
+
+    suspend fun eliminar(id: Long) = dao.eliminarPorId(id)
 
     fun observarTodas(): Flow<List<ObservacionConClase>> = dao.observarTodas()
 

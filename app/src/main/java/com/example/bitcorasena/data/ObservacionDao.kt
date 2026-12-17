@@ -1,4 +1,4 @@
-package com.example.bitcorasena.data
+﻿package com.example.bitcorasena.data
 
 import androidx.room.Dao
 import androidx.room.Insert
@@ -22,8 +22,11 @@ interface ObservacionDao {
     @Query("UPDATE observaciones SET estado = :estado WHERE id = :id")
     suspend fun actualizarEstado(id: Long, estado: EstadoObservacion)
 
+    @Query("DELETE FROM observaciones WHERE id = :id")
+    suspend fun eliminarPorId(id: Long)
+
     /**
-     * Observaciones más recientes primero. A igual fecha, gana la última
+     * Observaciones mǭs recientes primero. A igual fecha, gana la ǧltima
      * registrada.
      */
     @Transaction

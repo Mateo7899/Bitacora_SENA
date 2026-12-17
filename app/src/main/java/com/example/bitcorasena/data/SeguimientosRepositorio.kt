@@ -17,6 +17,8 @@ class SeguimientosRepositorio(private val dao: SeguimientoDao) {
     suspend fun actualizarEstado(id: Long, estado: EstadoSeguimiento) =
         dao.actualizarEstado(id, estado)
 
+    suspend fun eliminar(id: Long) = dao.eliminarPorId(id)
+
     fun observarTodos(): Flow<List<SeguimientoConClase>> = dao.observarTodos()
 
     companion object {
