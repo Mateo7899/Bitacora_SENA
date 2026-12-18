@@ -38,8 +38,19 @@ class MainActivity : AppCompatActivity() {
      * Con edge-to-edge el contenido pasa por debajo de las barras del sistema:
      * el inset superior y los laterales van al contenedor de pantallas, y el
      * inferior y los laterales a la barra inferior.
+     *
+     * El inset inferior se suma como padding adicional al root de la barra
+     * (wrap_content), así la barra crece hacia arriba y el BottomNavigationView
+     * no pierde altura. Se captura el padding base una sola vez para no
+     * acumularlo en reaplicaciones del listener.
      */
     private fun aplicarInsetsDelSistema() {
+        val paddingInferiorBaseBarra = binding.barraInferior.root.paddingBottom
+        // Se desactiva el manejo automático de insets del BNV para evitar
+        // doble aplicación/recorte; el padding lo aplica el root de la barra.
+        ViewCompat.setOnApplyWindowInsetsListener(binding.barraInferior.bottomNavigation) { _, insets ->
+            insets
+        }
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { _, windowInsets ->
             val barras = windowInsets.getInsets(
                 WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
@@ -52,7 +63,7 @@ class MainActivity : AppCompatActivity() {
             binding.barraInferior.root.updatePadding(
                 left = barras.left,
                 right = barras.right,
-                bottom = barras.bottom
+                bottom = paddingInferiorBaseBarra + barras.bottom
             )
             windowInsets
         }
