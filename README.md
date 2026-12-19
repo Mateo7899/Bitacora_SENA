@@ -84,7 +84,7 @@ Las reglas del proyecto viven en [`AGENTS.md`](AGENTS.md) y los agentes en `.ope
 **Requisitos:** una versión reciente de Android Studio (compatible con Android Gradle Plugin 9) y un emulador o celular con Android.
 
 ```bash
-git clone https://github.com/TU-USUARIO/BitcoraSENA.git
+git clone https://github.com/Mateo7899/BitcoraSENA.git
 ```
 
 1. Abre la carpeta en Android Studio y espera a que termine la sincronización de Gradle.
