@@ -42,9 +42,9 @@ Todo funciona **sin internet y sin crear cuentas**: los datos se guardan en el p
 
 <!-- Pon tus capturas en docs/screenshots/ con estos nombres (usa solo datos de ejemplo inventados). -->
 
-| Inicio | Clases | Observaciones | Historial |
+| Inicio | Clases | Observaciones | Perfil |
 |:---:|:---:|:---:|:---:|
-| <img src="docs/screenshots/inicio.png" width="200"> | <img src="docs/screenshots/clases.png" width="200"> | <img src="docs/screenshots/observaciones.png" width="200"> | <img src="docs/screenshots/historial.png" width="200"> |
+| <img src="docs/screenshots/Inicio.png" width="200"> | <img src="docs/screenshots/clases.png" width="200"> | <img src="docs/screenshots/observaciones.png" width="200"> | <img src="docs/screenshots/perfil.png" width="200"> |
 
 ## 🛠️ Tecnologías
 
