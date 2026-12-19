@@ -111,4 +111,4 @@ Android pedirá permiso para **instalar apps desconocidas** y Play Protect puede
 
 ## 👤 Autor
 
-**Mateo** · Ingeniería de Sistemas · Universidad Autónoma de Bucaramanga (UNAB)
+**Samuel Mateo Redondo**
